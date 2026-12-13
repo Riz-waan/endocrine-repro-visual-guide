@@ -1,0 +1,1392 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endocrine & Reproductive Visual Mastery Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #f1f5f9;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #2563eb;
+      --placeholder: #94a3b8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --card: #111827;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --border: #1e293b;
+        --card-border: #1e293b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --accent: #1e293b;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --link: #60a5fa;
+        --placeholder: #64748b;
+      }
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .flashcard-inner { transition: transform 0.5s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-face { backface-visibility: hidden; }
+    .flashcard-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--accent)]" aria-label="Toggle Menu">
+          â˜° Topics
+        </button>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Endocrine &amp; Reproductive Visual Mastery</h1>
+          <p class="text-xs text-[var(--muted-foreground)] hidden sm:block">164-page USMLE Step 1 guide made visual, intuitive &amp; interactive</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5" aria-label="Study Modes">
+        <button data-mode="learn" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">ðŸ“– Visual Guide</button>
+        <button data-mode="labs" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">ðŸ§ª Interactive Labs</button>
+        <button data-mode="flashcards" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">ðŸƒ Flashcards</button>
+        <button data-mode="quiz" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">ðŸŽ¯ USMLE Quiz</button>
+      </nav>
+    </div>
+
+    <!-- Search & Progress Bar -->
+    <div class="max-w-7xl mx-auto mt-2.5 pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+      <div class="relative flex-1 min-w-[200px] max-w-md">
+        <input id="search-input" type="search" placeholder="Search any hormone, drug, disease, or bug (e.g., Cushing, PCOS, Syphilis)..." class="w-full px-3 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <span class="text-[var(--muted-foreground)]">Mastery:</span>
+        <div class="w-28 h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div id="progress-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progress-text" class="font-mono font-semibold tabular-nums">0/8</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 py-5">
+    <!-- MODE 1: VISUAL GUIDE -->
+    <div id="view-learn" class="flex flex-col lg:flex-row gap-6">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="hidden lg:block w-full lg:w-72 shrink-0">
+        <div class="sticky top-32 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1.5">
+          <div class="px-2 py-1 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">8 Visual Modules</div>
+          <div id="module-nav" class="space-y-1"></div>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <main id="learn-content" class="flex-1 min-w-0 space-y-6"></main>
+    </div>
+
+    <!-- MODE 2: INTERACTIVE LABS -->
+    <div id="view-labs" class="hidden space-y-6">
+      <div class="flex flex-wrap gap-2 pb-2 border-b border-[var(--border)]">
+        <button data-lab="feedback" class="lab-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">1. Endocrine Feedback Loop Lab</button>
+        <button data-lab="calcium" class="lab-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">2. Calcium &amp; Bone Disorder Lab</button>
+        <button data-lab="cycle" class="lab-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">3. Menstrual Cycle Day 1â€“28 Explorer</button>
+        <button data-lab="biostats" class="lab-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]">4. Biostats 2Ã—2 &amp; Prevalence Lab</button>
+      </div>
+      <div id="lab-container" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5"></div>
+    </div>
+
+    <!-- MODE 3: FLASHCARDS -->
+    <div id="view-flashcards" class="hidden max-w-2xl mx-auto space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <select id="fc-filter" class="px-3 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="all">All Modules</option>
+          </select>
+          <span id="fc-counter" class="text-xs font-mono text-[var(--muted-foreground)]">1 / 32</span>
+        </div>
+        <div class="flex gap-2">
+          <button id="fc-shuffle" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] hover:bg-[var(--accent)]">ðŸ”€ Shuffle</button>
+        </div>
+      </div>
+
+      <div id="flashcard" class="flashcard cursor-pointer h-72 sm:h-80 perspective-[1000px]" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-inner relative w-full h-full">
+          <div class="flashcard-face absolute inset-0 bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+            <div class="flex justify-between items-center text-xs text-[var(--muted-foreground)]">
+              <span id="fc-tag" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-medium">Module</span>
+              <span>Click card to flip â†»</span>
+            </div>
+            <div id="fc-front" class="text-base sm:text-lg font-bold text-center my-auto leading-relaxed"></div>
+            <div class="text-center text-xs text-[var(--muted-foreground)]">Think of your answer before flipping!</div>
+          </div>
+          <div class="flashcard-face flashcard-back absolute inset-0 bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+            <div class="flex justify-between items-center text-xs text-[var(--primary)] font-semibold">
+              <span>Answer &amp; High-Yield Pearl</span>
+              <span>Click to flip back â†º</span>
+            </div>
+            <div id="fc-back" class="text-sm sm:text-base text-center my-auto leading-relaxed"></div>
+            <div id="fc-analogy" class="text-xs text-center text-[var(--muted-foreground)] italic"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-3">
+        <button id="fc-prev" class="px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)]">â† Previous</button>
+        <button id="fc-next" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Next Card â†’</button>
+      </div>
+    </div>
+
+    <!-- MODE 4: USMLE QUIZ -->
+    <div id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold">USMLE Step 1 Clinical Vignette Quiz</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Test your understanding across all 8 modules</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-mono">
+          <span>Score: <strong id="quiz-score" class="text-[var(--success)]">0</strong> / <span id="quiz-total">0</span></span>
+          <button id="quiz-reset" class="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--accent)] font-sans font-semibold">Restart Quiz</button>
+        </div>
+      </div>
+      <div id="quiz-container" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+    <div class="max-w-5xl w-full bg-[var(--card)] rounded-xl p-3 border border-[var(--border)]" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center pb-2 mb-2 border-b border-[var(--border)]">
+        <span id="lightbox-title" class="text-sm font-bold">Illustration</span>
+        <button onclick="document.getElementById('lightbox').classList.add('hidden')" class="px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:bg-[var(--accent)]">âœ• Close</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-lg bg-white" />
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: 8 COMPREHENSIVE VISUAL MODULES
+    // =========================================================================
+    const MODULES = [
+      {
+        id: "pituitary",
+        icon: "ðŸ§ ",
+        title: "1. General Endo, Pineal & Pituitary",
+        subtitle: "Signaling pathways, feedback loops, GH, Prolactin, DI vs SIADH",
+        analogy: "Think of the Hypothalamus as the CEO, the Anterior Pituitary as the Regional Manager, and target glands (Thyroid, Adrenal, Gonads) as the Factory Floor. The Posterior Pituitary isn't a factoryâ€”it's just a storage warehouse for ADH & Oxytocin made upstairs!",
+        image: {
+          src: "img_pituitary_axes_1797190519476.jpg",
+          caption: "The 5 Hypothalamic-Pituitary-Target Gland Axes & Negative Feedback Loops (Click to zoom)"
+        },
+        cards: [
+          {
+            title: "Embryology & Signaling Modes",
+            badge: "Foundations",
+            summary: "Endocrine = blood (no ducts); Exocrine = ducts; Paracrine = neighbors; Autocrine = self; Neurohormone = neuron -> blood.",
+            bullets: [
+              "<strong>Mesoderm:</strong> Steroid organs (adrenal cortex, ovaries, testes).",
+              "<strong>Endoderm:</strong> Thyroid follicular & C-cells (4th pouch), inferior parathyroids/thymus (3rd pouch), superior parathyroids (4th pouch), pancreatic islets.",
+              "<strong>Ectoderm:</strong> Anterior pituitary = <em>oral ectoderm</em> (Rathke pouch -> craniopharyngioma); Posterior pituitary, hypothalamus, pineal = <em>neuroectoderm</em>; Adrenal medulla = <em>neural crest</em>."
+            ],
+            pearl: "Peptide hormones = water-soluble, rER/Golgi/vesicles, fast & short-lived, cell-surface receptors. Steroids = cholesterol-derived, sER & tubular mitochondria, made on demand (not stored), need carrier proteins (CBG/SHBG), nuclear/cytoplasmic receptors."
+          },
+          {
+            title: "Intracellular Signaling Pathways (Memorize This!)",
+            badge: "High-Yield",
+            summary: "Know which receptor each hormone usesâ€”Step 1 loves asking second messengers.",
+            bullets: [
+              "<strong>Gs -> cAMP -> PKA:</strong> FLAT ChAMP (FSH, LH, ACTH, TSH, CRH, hCG, ADH V2, MSH, PTH, Calcitonin, GHRH, Glucagon, Î²1/Î²2).",
+              "<strong>Gq -> PLC -> IP3/DAG -> Ca2+:</strong> GOAT H1 (GnRH, Oxytocin, ADH V1, TRH, Ang II, Î±1).",
+              "<strong>Gi -> â†“ cAMP:</strong> Somatostatin, Dopamine (D2 on lactotrophs), Î±2.",
+              "<strong>cGMP -> PKG:</strong> ANP/BNP (membrane), Nitric Oxide (soluble cytosolic).",
+              "<strong>RTK (PI3K/AKT & MAPK):</strong> Insulin, IGF-1.",
+              "<strong>JAK2/STAT (Cytokine):</strong> GH, Prolactin, EPO."
+            ],
+            pearl: "Cytoplasmic receptors bound to HSP90: Glucocorticoids, Mineralocorticoids, Progesterone, Androgens. Pre-localized Nuclear receptors (NO HSP90): T3, Estrogen, Vit D, Retinoic acid."
+          },
+          {
+            title: "Pineal Gland & Melatonin",
+            badge: "Circadian",
+            summary: "Neuroectoderm at roof of 3rd ventricle; contains 'brain sand' (corpora arenacea) on head CT.",
+            bullets: [
+              "<strong>Pathway:</strong> Tryptophan -> Serotonin (higher in day) -> N-acetyltransferase (rate-limiting) -> Melatonin (higher at night).",
+              "<strong>Light Control:</strong> Light -> retinal ganglion cells -> SCN -> inhibits PVN -> â†“ sympathetic NE from superior cervical ganglion -> â†“ Melatonin. Darkness removes inhibition -> â†‘ Melatonin."
+            ],
+            pearl: "Melatonin inhibits GnRH secretion, suppressing gonadal steroidogenesis."
+          },
+          {
+            title: "Anterior Pituitary Cells & Sheehan vs Apoplexy",
+            badge: "Pituitary",
+            summary: "Acidophils (pink) = GH (50%) & PRL (15-20%). Basophils (blue, PAS+) = ACTH, LH/FSH, TSH.",
+            bullets: [
+              "<strong>Glycoprotein Heterodimers (TSH, LH, FSH, hCG):</strong> Identical Î±-subunit, unique Î²-subunit (why high hCG in pregnancy/mole can stimulate TSH receptors!).",
+              "<strong>POMC Family:</strong> CRH -> POMC -> ACTH + Î²-endorphin + Î±-MSH (high ACTH = hyperpigmentation via MC1R).",
+              "<strong>Sheehan Syndrome:</strong> Postpartum hemorrhage -> ischemic necrosis of pregnancy-enlarged anterior pituitary (low-pressure portal blood). 1st sign = failure to lactate, then amenorrhea, â†“ TSH, â†“ ACTH (aldosterone preserved!).",
+              "<strong>Pituitary Apoplexy:</strong> Sudden hemorrhage into adenoma -> thunderclap headache, CN III/IV/VI palsy, bitemporal hemianopsia, acute adrenal crisis/shock."
+            ],
+            pearl: "Chronic compression hormone loss order: GH -> LH/FSH -> TSH -> ACTH ('Go Look For The Adenoma')."
+          },
+          {
+            title: "Growth Hormone (GH) & Prolactin",
+            badge: "Pituitary",
+            summary: "GH is diabetogenic (anti-insulin) directly via JAK2/STAT, and growth-promoting indirectly via liver IGF-1.",
+            bullets: [
+              "<strong>Acromegaly vs Gigantism:</strong> Before epiphyseal fusion = Gigantism; After = Acromegaly (coarse face, prognathism, big hands/feet, carpal tunnel, sleep apnea, diabetes, concentric LVH/cardiomyopathy = #1 cause of death). Screen with IGF-1, confirm with OGTT (glucose fails to suppress GH).",
+              "<strong>Laron Syndrome:</strong> Mutated GH receptor -> â†‘â†‘ GH, â†“â†“ IGF-1. Treat with mecasermin (rhIGF-1).",
+              "<strong>GH Drugs:</strong> Octreotide/Lanreotide (1st-gen SST analogs; AEs: steatorrhea, gallstones), Pasireotide (2nd-gen; hyperglycemia), Pegvisomant (GH receptor antagonist; best if diabetic).",
+              "<strong>Prolactin & Stalk Effect:</strong> Dopamine tonically inhibits PRL. Cutting/compressing the stalk ('Stalk effect') â†‘ PRL (<150 ng/mL) while â†“ all other pituitary hormones. Prolactinoma (>200 ng/mL) -> treat 1st-line with Cabergoline (weekly, preferred) or Bromocriptine (preferred in pregnancy)."
+            ],
+            pearl: "Never give dopamine agonists for postpartum lactation suppression (risk of stroke/MI/seizures)."
+          },
+          {
+            title: "Posterior Pituitary: DI vs SIADH",
+            badge: "Water Balance",
+            summary: "SON makes ADH (V1 vasoconstricts, V2 inserts AQP2 in collecting duct). PVN makes Oxytocin (milk let-down, labor).",
+            bullets: [
+              "<strong>Diabetes Insipidus (DI):</strong> Polyuria (>3L/d), hypernatremia, dilute urine (<300 mOsm/kg). Central = â†“ ADH (treat with DDAVP). Nephrogenic = kidney ignores ADH (Lithium, demeclocycline, â†‘ Ca2+, â†“ K+; treat with HCTZ, indomethacin, or amiloride for Li+).",
+              "<strong>Water Deprivation + DDAVP Test:</strong> Psychogenic polydipsia concentrates with water deprivation alone. Central DI jumps >50% after DDAVP. Nephrogenic DI stays <300 mOsm/kg (<10% rise).",
+              "<strong>SIADH:</strong> Excess ADH (SCLC, brain injury, carbamazepine, SSRIs, cyclophosphamide) -> euvolemic hyponatremia, urine Osm >100, urine Na+ >40. Treat: fluid restriction, salt+loop, or vaptans (tolvaptan)."
+            ],
+            pearl: "Sodium correction rule: â‰¤ 8 mEq/L per 24h! 'From low to high, your pons will die (ODS); from high to low, your brain will blow (edema).'"
+          }
+        ]
+      },
+      {
+        id: "thyroid",
+        icon: "ðŸ¦‹",
+        title: "2. Thyroid Gland & Antithyroid Pharm",
+        subtitle: "8-step synthesis, Wolff-Chaikoff, deiodinases, thyroiditis, Graves, cancers & drugs",
+        analogy: "Think of the Thyroid Follicle as a factory: the NIS pump imports raw Iodide, TPO attaches it to Thyroglobulin scaffolding (like hanging ornaments on a tree), and TSH tells the cell to chop off T4/T3 and ship it out. 90% is T4 (prohormone); peripheral Deiodinases (D1/D2) turn it into active T3!",
+        image: {
+          src: "img_thyroid_synthesis_1797190509911.jpg",
+          caption: "8 Steps of Thyroid Hormone Synthesis & Drug Targets (Click to zoom)"
+        },
+        cards: [
+          {
+            title: "Synthesis, Wolff-Chaikoff & Jod-Basedow",
+            badge: "Physiology",
+            summary: "TPO does 3 jobs: Oxidation (I- -> I2), Organification (MIT/DIT), and Coupling (DIT+DIT=T4; MIT+DIT=T3).",
+            bullets: [
+              "<strong>Pendrin Defect (Pendred Syndrome):</strong> Defective apical I-/Cl- channel -> congenital sensorineural deafness + goiter.",
+              "<strong>Wolff-Chaikoff Effect:</strong> Huge acute iodine load transiently shuts down TPO & release (escapes in 10-14 days via NIS downregulation). Used in thyroid storm & pre-op (Lugol's). Failing to escape (e.g., Hashimoto) -> hypothyroidism.",
+              "<strong>Jod-Basedow Phenomenon:</strong> Iodine load triggers hyperthyroidism in autonomous nodules / iodine deficiency."
+            ],
+            pearl: "Perchlorate & thiocyanate competitively inhibit the basolateral NIS iodide trap."
+          },
+          {
+            title: "TBG & Peripheral Deiodinases (D1, D2, D3)",
+            badge: "Metabolism",
+            summary: "Only FREE T4/T3 is active and regulates TSH. Total T4 changes with TBG, but Free T4 & TSH stay normal (euthyroid)!",
+            bullets: [
+              "<strong>â†‘ TBG (â†‘ Total T4, Normal Free T4/TSH):</strong> Pregnancy, Oral Estrogens/OCPs, Tamoxifen, Acute Hepatitis.",
+              "<strong>â†“ TBG (â†“ Total T4, Normal Free T4/TSH):</strong> Liver failure, Nephrotic syndrome, Androgens, Glucocorticoids.",
+              "<strong>D1 (Liver/Kidney):</strong> T4 -> T3 and clears rT3. Inhibited by PTU, propranolol, steroids, amiodarone.",
+              "<strong>D2 (Brain/Pituitary/Muscle):</strong> T4 -> T3 locally; NOT turned off by starvation (keeps TSH low in fasting).",
+              "<strong>D3 (Placenta/Illness):</strong> Inactivates T4 -> rT3. In Euthyroid Sick Syndrome (severe illness): â†“ T3, â†‘ rT3, normal/â†“ T4 & TSH. Do NOT treat!"
+            ],
+            pearl: "Allan-Herndon-Dudley Syndrome (MCT8 transporter mutation): Brain starved of T3 (severe neuro delay) + peripheral thyrotoxicosis."
+          },
+          {
+            title: "Hypothyroidism, Myxedema & Cretinism",
+            badge: "Pathology",
+            summary: "Low BMR: cold intolerance, weight gain, constipation, bradycardia, 'hung-up' DTRs, non-pitting myxedema (GAGs).",
+            bullets: [
+              "<strong>Myxedema Coma (Emergency):</strong> Hypothermia, hypoventilation, hypotension, bradycardia, coma. Treat: IV hydrocortisone FIRST (rule out adrenal insufficiency) + IV T4 + T3 + passive warming.",
+              "<strong>Congenital Hypothyroidism (Cretinism):</strong> Thyroid dysgenesis (most common US) or iodine deficiency (worldwide). Normal at birth (maternal T4); screen early! Untreated = '6 Ps': Pot-bellied, Pale, Puffy-faced, Protruding umbilicus, Protuberant tongue, Poor brain development.",
+              "<strong>Labs:</strong> Primary = â†‘ TSH, â†“ Free T4. Subclinical = â†‘ TSH, Normal Free T4. Central = â†“/normal TSH, â†“ Free T4."
+            ],
+            pearl: "In pregnancy, increase Levothyroxine (LT4) dose by 25â€“30% immediately upon positive pregnancy test!"
+          },
+          {
+            title: "The 4 Types of Thyroiditis",
+            badge: "Pathology",
+            summary: "Know pain, RAIU uptake, and histology for each.",
+            bullets: [
+              "<strong>Hashimoto (Chronic Lymphocytic):</strong> Painless firm goiter, anti-TPO/anti-Tg, CD8+ destruction. Histology: Lymphoid follicles with germinal centers + HÃ¼rthle cells (pink oncocytes). Risk of thyroid B-cell MALT lymphoma.",
+              "<strong>Subacute Granulomatous (de Quervain):</strong> Post-viral, TENDER/PAINFUL jaw/neck, â†‘ ESR. Triphasic (hyper [â†“ RAIU] -> hypo -> normal). Histology: Noncaseating granulomas + giant cells.",
+              "<strong>Subacute Lymphocytic (Postpartum/Silent):</strong> Painless, <1 yr postpartum, anti-TPO+, triphasic, NO HÃ¼rthle cells or granulomas.",
+              "<strong>Riedel Thyroiditis:</strong> IgG4-related fibrosis -> rock-hard ('woody'), fixed painless thyroid mimicking anaplastic cancer."
+            ],
+            pearl: "All destructive thyroiditis releases preformed hormone -> LOW radioactive iodine uptake (RAIU)!"
+          },
+          {
+            title: "Graves Disease & Thyroid Storm",
+            badge: "Hyperthyroidism",
+            summary: "High BMR + sympathetic surge: weight loss, heat intolerance, AFib, widened pulse pressure, fine tremor, osteoporosis.",
+            bullets: [
+              "<strong>Graves Triad:</strong> (1) Diffuse smooth goiter with bruit (â†‘â†‘ RAIU), (2) Exophthalmos/ophthalmopathy (retro-orbital GAGs/inflammation), (3) Pretibial myxedema. Driven by IgG TSI/TRAb.",
+              "<strong>Thyroid Storm Treatment ('4 Ps' in exact order!):</strong> (1) <strong>Propranolol</strong> (blocks Î² & D1), (2) <strong>PTU</strong> (blocks TPO & D1), (3) <strong>Potassium Iodide / Lugol's</strong> (wait â‰¥1 hr AFTER PTU! Plummer/Wolff-Chaikoff block), (4) <strong>Glucocorticoids</strong> (hydrocortisone blocks D1 & treats adrenal insufficiency). NEVER give Aspirin (displaces T4 from TBG!)."
+            ],
+            pearl: "Teprotumumab (anti-IGF-1R mAb) treats Graves orbitopathy; watch for hyperglycemia & permanent hearing loss."
+          },
+          {
+            title: "Thyroid Neoplasms & Antithyroid Drugs",
+            badge: "Cancers & Pharm",
+            summary: "Workup: TSH + Ultrasound. Low TSH -> RAIU ('hot' = benign). Normal/High TSH -> FNA biopsy.",
+            bullets: [
+              "<strong>Papillary (80%):</strong> Best prognosis, radiation exposure, lymph spread. 'Orphan Annie eye' nuclei, psammoma bodies, nuclear grooves. BRAF V600E / RET-PTC.",
+              "<strong>Follicular:</strong> Hematogenous spread (bone/lung); FNA CANNOT tell adenoma vs carcinoma (need capsule/vascular invasion on excision). PAX8-PPARÎ³ / RAS.",
+              "<strong>Medullary (MTC):</strong> Parafollicular C cells -> â†‘ Calcitonin, amyloid stroma (Congo red apple-green). MEN 2A/2B (RET mutation).",
+              "<strong>Anaplastic:</strong> Elderly, rock-hard, dysphagia/stridor, TP53, <1 yr survival.",
+              "<strong>Methimazole vs PTU:</strong> Methimazole is 1st-line (once daily) EXCEPT in 1st-trimester pregnancy & thyroid storm -> use PTU (switch back to methimazole in 2nd trimester!). Both can cause agranulocytosis (fever/sore throat -> STAT CBC!). PTU = fulminant hepatotoxicity & ANCA vasculitis; Methimazole = aplasia cutis congenita.",
+              "<strong>Amiodarone:</strong> 37% iodine! Causes Hypo (failure to escape -> give LT4) OR Hyper Type 1 (Jod-Basedow, â†‘ Doppler -> thionamides) OR Type 2 (destructive thyroiditis, â†“ Doppler -> prednisone)."
+            ],
+            pearl: "Exogenous/factitious thyrotoxicosis has â†“ TSH, â†‘ T4/T3, â†“ RAIU, and â†“ serum Thyroglobulin (vs â†‘ TG in endogenous thyroiditis)."
+          }
+        ]
+      },
+      {
+        id: "adrenal",
+        icon: "âš¡",
+        title: "3. Adrenal Glands, MEN & Catecholamines",
+        subtitle: "GFR zones, CAH enzyme blocks, Conn, Cushing, Addison, MEN 1/2A/2B, Pheochromocytoma",
+        analogy: "Remember 'GFR = Salt, Sugar, Sex' going from outside to inside: Glomerulosa (Salt/Aldosterone, controlled by RAAS), Fasciculata (Sugar/Cortisol, controlled by ACTH), Reticularis (Sex/Androgens, controlled by ACTH). Deep inside sits the Medulla (Adrenaline), bathed in Cortisol draining down to turn Norepi into Epi!",
+        image: {
+          src: "img_adrenal_zones_1797190468463.jpg",
+          caption: "Adrenal Cortex Zones (GFR) & Steroidogenesis / CAH Blocks (Click to zoom)"
+        },
+        cards: [
+          {
+            title: "Congenital Adrenal Hyperplasia (CAH)",
+            badge: "Steroidogenesis",
+            summary: "Low Cortisol -> â†‘â†‘ ACTH -> adrenal hyperplasia + precursor shunting into unblocked pathways.",
+            bullets: [
+              "<strong>21-Hydroxylase Def (95%):</strong> â†“ Cortisol, â†“ Aldosterone, â†‘â†‘ 17-OH-progesterone, â†‘â†‘ Androgens. Classic salt-wasting = neonatal shock, â†“ Na+, â†‘ K+, acidosis, 46,XX ambiguous genitalia. Nonclassic = hirsutism/acne mimicking PCOS.",
+              "<strong>11Î²-Hydroxylase Def (5%):</strong> â†“ Cortisol, â†“ Aldosterone, â†“ Renin, â†‘â†‘ 11-Deoxycorticosterone (DOC = potent mineralocorticoid!) -> HYPERTENSION + â†“ K+ + alkalosis + XX virilization.",
+              "<strong>17Î±-Hydroxylase Def:</strong> Blocks sex steroids AND cortisol in adrenals/gonads -> HYPERTENSION + â†“ K+ (â†‘ DOC) + sexual infantilism (46,XX primary amenorrhea; 46,XY female external genitalia)."
+            ],
+            pearl: "StAR mutation (Congenital Lipoid Adrenal Hyperplasia) = fat-laden adrenals, zero adrenal/gonadal steroids, 46,XY phenotypic female."
+          },
+          {
+            title: "Aldosterone, 11Î²-HSD2 & Hyperaldosteronism",
+            badge: "Mineralocorticoids",
+            summary: "Aldosterone upregulates principal cell ENaC/ROMK (â†‘ Na+ in, â†‘ K+ out) and Î±-intercalated H+-ATPase (alkalosis).",
+            bullets: [
+              "<strong>11Î²-HSD2 Protection:</strong> Cortisol binds MR just as well as aldosterone! Renal 11Î²-HSD2 converts cortisol -> inactive cortisone. Black licorice (glycyrrhetinic acid), AME, or massive ectopic ACTH overwhelms it -> HTN, â†“ K+, alkalosis, LOW renin, LOW aldosterone.",
+              "<strong>Conn Syndrome (1Â° Hyperaldosteronism):</strong> Adrenal adenoma or bilateral hyperplasia -> HTN, â†“ K+, metabolic alkalosis, â†‘ Aldosterone, â†“â†“ Renin (ARR > 20). NO peripheral edema ('aldosterone escape' via ANP/natriuresis). Treat: surgery (unilateral) or spironolactone/eplerenone (bilateral)."
+            ],
+            pearl: "Secondary hyperaldosteronism (renal artery stenosis, CHF, cirrhosis, reninoma) has â†‘â†‘ Renin AND â†‘â†‘ Aldosterone."
+          },
+          {
+            title: "Cortisol & Cushing Syndrome (3-Step Workup)",
+            badge: "Glucocorticoids",
+            summary: "Clinical: Moon facies, buffalo hump, purple striae, thin skin/proximal weakness, osteoporosis, hyperglycemia, HTN, neutrophilia (demargination).",
+            bullets: [
+              "<strong>Step 1 (Screen):</strong> 24-hr urine free cortisol, late-night salivary cortisol, OR 1-mg overnight low-dose DST (fails to suppress).",
+              "<strong>Step 2 (Measure ACTH):</strong> Suppressed ACTH (<10) = ACTH-independent (exogenous steroids [#1 overall] or adrenal adenoma/carcinoma). Normal/High ACTH = ACTH-dependent.",
+              "<strong>Step 3 (High-Dose 8-mg DST):</strong> Suppresses cortisol = Cushing Disease (pituitary adenoma [#1 endogenous]). Fails to suppress = Ectopic ACTH (SCLC, bronchial carcinoid -> very high ACTH, severe â†“ K+ alkalosis, hyperpigmentation).",
+              "<strong>Nelson Syndrome:</strong> Bilateral adrenalectomy for Cushing disease -> pituitary tumor grows rapidly -> severe hyperpigmentation & bitemporal hemianopsia."
+            ],
+            pearl: "Steroidogenesis inhibitors: Ketoconazole, Metyrapone (blocks 11Î²-hydroxylase), Osilodrostat, Mitotane (adrenolytic), Mifepristone (GR antagonist)."
+          },
+          {
+            title: "Adrenal Insufficiency (Addison vs Secondary)",
+            badge: "Emergency",
+            summary: "Primary (Addison) destroys the whole cortex (autoimmune in US, TB worldwide). Secondary = low ACTH (abrupt steroid withdrawal, Sheehan).",
+            bullets: [
+              "<strong>Primary vs Secondary:</strong> Primary has HYPERPIGMENTATION (â†‘ ACTH/MSH) and HYPERKALEMIA + salt-wasting (â†“ aldosterone). Secondary has NO hyperpigmentation and NO hyperkalemia (aldosterone preserved via RAAS!), though euvolemic hyponatremia can occur (â†‘ ADH).",
+              "<strong>Acute Adrenal Crisis:</strong> Refractory shock, fever, vomiting, hypoglycemia (Waterhouse-Friderichsen = Neisseria meningitidis in kids). Treat immediately: IV Normal Saline + Dextrose + IV Hydrocortisone (or Dexamethasone if testing concurrently!).",
+              "<strong>Cosyntropin Test:</strong> Peak cortisol <18 Âµg/dL = AI."
+            ],
+            pearl: "Never abruptly stop systemic steroids after >3â€“4 weeks of useâ€”always taper!"
+          },
+          {
+            title: "APS & MEN Syndromes (All MEN = Autosomal Dominant)",
+            badge: "Syndromes",
+            summary: "Memorize the triadsâ€”guaranteed board points.",
+            bullets: [
+              "<strong>APS-1 (AIRE gene, AR):</strong> Chronic mucocutaneous candidiasis + hypoparathyroidism + Addison disease.",
+              "<strong>APS-2 (Schmidt, HLA):</strong> Addison + Autoimmune thyroid (Hashimoto/Graves) + Type 1 DM.",
+              "<strong>MEN 1 (Menin, Chr 11) â€” '3 Ps':</strong> Parathyroid hyperplasia (#1), Pancreatic/GI NETs (Gastrinoma/ZES, Insulinoma), Pituitary adenoma (Prolactinoma).",
+              "<strong>MEN 2A (RET) â€” '2 Ps + 1 M':</strong> Medullary thyroid carcinoma (100%), Pheochromocytoma (50%), Parathyroid hyperplasia.",
+              "<strong>MEN 2B (RET) â€” '1 P + 2 Ms':</strong> Medullary thyroid carcinoma (100%), Pheochromocytoma (50%), Mucocutaneous neuromas + Marfanoid habitus (NO parathyroid!)."
+            ],
+            pearl: "Prophylactic thyroidectomy in childhood for germline RET mutations!"
+          },
+          {
+            title: "Pheochromocytoma & Neuroblastoma",
+            badge: "Adrenal Medulla",
+            summary: "Neural crest tumors secreting catecholamines (broken down by COMT/MAO into metanephrines & VMA).",
+            bullets: [
+              "<strong>Pheochromocytoma:</strong> 'Rule of 10s' (10% malignant, bilateral, extra-adrenal, calcify, kids, familial [MEN2, VHL, NF1]). '5 Ps': Pressure (episodic HTN), Pain (headache), Palpitations, Perspiration, Pallor. Histology: Zellballen nests. Dx: Plasma free metanephrines / 24h urine VMA.",
+              "<strong>CRITICAL TX RULE:</strong> Give Î±-blocker (Phenoxybenzamine/Prazosin) FIRST for 10â€“14 days BEFORE Î²-blocker (Propranolol)! Giving Î²-blocker first leaves Î±1 vasoconstriction unopposed -> hypertensive crisis!",
+              "<strong>Neuroblastoma:</strong> Kids <2 yrs; abdominal mass CROSSES MIDLINE (unlike Wilms), opsoclonus-myoclonus ('dancing eyes, dancing feet'), raccoon eyes. â†‘ HVA & VMA; N-myc amplification; Homer-Wright pseudorosettes."
+            ],
+            pearl: "Cortisol draining from cortex induces PNMT in medulla to convert Norepinephrine -> Epinephrine."
+          }
+        ]
+      },
+      {
+        id: "pancreas",
+        icon: "ðŸ©¸",
+        title: "4. Endocrine Pancreas, Diabetes & Drugs",
+        subtitle: "GSIS, insulin signaling, T1DM vs T2DM vs MODY, DKA vs HHS, and all diabetes drugs",
+        analogy: "Think of Insulin as the 'Feast & Storage' key that unlocks GLUT4 doors on muscle and fat so sugar can enter. Glucagon is the 'Famine' alarm that breaks down liver glycogen and fat. In T1DM, the Î²-cell factory is destroyed (no keys at all -> DKA!). In T2DM, the locks on the doors are rusty (insulin resistance), so the factory works overtime until it burns out.",
+        image: {
+          src: "img_beta_cell_gsis_1797190468961.jpg",
+          caption: "Glucose-Stimulated Insulin Secretion (GSIS) & Sulfonylurea Target (Click to zoom)"
+        },
+        cards: [
+          {
+            title: "Islet Hormones & C-Peptide Pearl",
+            badge: "Physiology",
+            summary: "Î²-cells (75%) = Insulin, C-peptide, Amylin. Î±-cells (20%) = Glucagon. Î´-cells = Somatostatin (Gi). F-cells = PP.",
+            bullets: [
+              "<strong>C-Peptide:</strong> Cleaved from proinsulin in secretory granules and co-secreted 1:1 with insulin. Exogenous insulin has NO C-peptide! High insulin + High C-peptide = Insulinoma or Sulfonylurea; High insulin + Low C-peptide = Exogenous insulin.",
+              "<strong>Incretin Effect:</strong> Oral glucose triggers MORE insulin than IV glucose because gut L-cells release GLP-1 and K-cells release GIP (both Gs/â†‘ cAMP; degraded by DPP-4).",
+              "<strong>Amylin:</strong> Co-secreted with insulin; slows gastric emptying, inhibits glucagon, causes islet amyloid deposits in T2DM."
+            ],
+            pearl: "During exercise, Î±2-adrenergic stimulation inhibits Î²-cell insulin release while Î²2 stimulates Î±-cell glucagon, preventing hypoglycemia!"
+          },
+          {
+            title: "Insulin Receptor vs Glucagon Signaling",
+            badge: "Pathways",
+            summary: "Insulin = RTK (Î±2Î²2 tetramer). Glucagon = Gs GPCR (cAMP/PKA).",
+            bullets: [
+              "<strong>Insulin PI3K/AKT (Metabolic):</strong> GLUT4 translocation (muscle/fat), â†‘ glycogen synthase, â†‘ ACC (malonyl-CoA blocks CPT1 -> NO ketogenesis!), â†“ PEPCK/G6Pase, â†“ HSL (blocks lipolysis), â†‘ Na+/K+-ATPase (drives K+ into cells!).",
+              "<strong>Insulin RAS/MAPK (Mitogenic):</strong> Cell growth/proliferation (explains vascular smooth muscle proliferation & cancer link in hyperinsulinemia).",
+              "<strong>Glucagon (Liver/Fat):</strong> PKA activates glycogen phosphorylase, inactivates PFK-2 (turns off glycolysis, turns on gluconeogenesis), inactivates ACC (â†“ malonyl-CoA -> CPT1 open -> ketogenesis!), activates HSL."
+            ],
+            pearl: "Hepatocytes use GLUT2 (insulin-independent); glucose entry is driven by insulin-induced Glucokinase trapping glucose as G6P."
+          },
+          {
+            title: "T1DM, T2DM, MODY & Diagnostic Cutoffs",
+            badge: "Diagnosis",
+            summary: "Diabetes = HbA1c â‰¥ 6.5%, FPG â‰¥ 126 mg/dL, 2h OGTT â‰¥ 200 mg/dL, or Random â‰¥ 200 + symptoms.",
+            bullets: [
+              "<strong>T1DM:</strong> <30 yrs, thin, HLA-DR3/DR4, anti-GAD65/islet/ZnT8 antibodies, absent C-peptide, DKA-prone.",
+              "<strong>T2DM:</strong> >40 yrs, visceral obesity, metabolic syndrome. Earliest Î²-cell sign = loss of acute 1st-phase insulin spike. Exercise activates AMPK -> insulin-independent GLUT4 translocation!",
+              "<strong>MODY:</strong> Autosomal dominant, <25 yrs, non-obese, antibody-negative. GCK mutation = mild fasting hyperglycemia (no meds needed); HNF1A/4A = exquisitely sensitive to low-dose sulfonylureas."
+            ],
+            pearl: "Insulinoma = Whipple triad (hypoglycemia, CNS symptoms, relief with glucose) + â†‘ insulin + â†‘ C-peptide."
+          },
+          {
+            title: "DKA vs HHS & The Golden K+ Rule",
+            badge: "Emergencies",
+            summary: "DKA = absolute insulin lack (T1DM) -> unopposed ketogenesis & high anion-gap metabolic acidosis. HHS = residual insulin prevents ketosis (T2DM) -> extreme hyperosmolarity (>320) & dehydration.",
+            bullets: [
+              "<strong>DKA Pathophysiology:</strong> High glucagon/low insulin -> HSL floods liver with FFAs -> Î²-oxidation -> Acetyl-CoA shunted to Î²-hydroxybutyrate (â‰¥3:1) + acetoacetate + acetone (fruity breath), Kussmaul breathing.",
+              "<strong>CRITICAL K+ RULE:</strong> Total body K+ is depleted from osmotic diuresis, even if serum K+ looks normal/high! Insulin drives K+ into cells. ALWAYS check K+ before insulin: if K+ < 3.3 mEq/L, HOLD insulin and replete K+ first!",
+              "<strong>DKA Steps:</strong> (1) IV 0.9% NaCl, (2) Check/replete K+, (3) IV regular insulin, (4) Add Dextrose when glucose < 200â€“250 until anion gap closes."
+            ],
+            pearl: "SGLT2 inhibitors can cause Euglycemic DKA (normal glucose due to glucosuria, but ketoacidosis is present!)."
+          },
+          {
+            title: "Exogenous Insulins & Non-Insulin Drugs",
+            badge: "Pharmacology",
+            summary: "Know mechanisms, major benefits, and USMLE-favorite toxicities.",
+            bullets: [
+              "<strong>Insulins:</strong> Rapid (Lispro/Aspart/Glulisine â€” monomeric, 15m onset), Short (Regular â€” IV in DKA), Intermediate (NPH â€” cloudy), Long (Glargine/Detemir/Degludec â€” peakless, do NOT mix Glargine).",
+              "<strong>Metformin (1st-line T2DM):</strong> Activates AMPK -> â†“ hepatic gluconeogenesis. No hypoglycemia, weight neutral. AEs: GI upset, Vit B12 def, Lactic Acidosis (avoid if eGFR < 30).",
+              "<strong>Sulfonylureas (Glipizide/Glyburide) & Meglitinides:</strong> Close Î²-cell K_ATP channels. AEs: Hypoglycemia (glyburide worst in CKD), weight gain, sulfa allergy. Repaglinide + gemfibrozil = contraindicated!",
+              "<strong>TZDs (Pioglitazone):</strong> PPAR-Î³ -> â†‘ GLUT4 & adiponectin. AEs: Fluid retention/HF (contraindicated NYHA III/IV), fractures, bladder cancer.",
+              "<strong>GLP-1 RAs (Semaglutide, Tirzepatide):</strong> â†‘ glucose-dep insulin, â†“ glucagon, â†“ gastric emptying, weight loss, â†“ ASCVD. Boxed warning: MTC / MEN 2! Acute pancreatitis.",
+              "<strong>DPP-4i ('-gliptins'):</strong> Block GLP-1 breakdown. Weight neutral. Linagliptin safe in CKD.",
+              "<strong>SGLT2i ('-gliflozins'):</strong> Block PCT glucose/Na+ reabsorption -> glucosuria, restores tubuloglomerular feedback (â†“ intraglomerular pressure -> protects kidney & HF!). AEs: Yeast infections, Fournier gangrene, euglycemic DKA.",
+              "<strong>Acarbose:</strong> Blocks brush-border Î±-glucosidase -> flatulence. Treat hypoglycemia with pure Dextrose (NOT sucrose!)."
+            ],
+            pearl: "Hypoglycemia treatment: Alert = 15-20g oral glucose; Unconscious + no IV = IM/intranasal Glucagon (also antidote for Î²-blocker/CCB overdose!); With IV = D50W."
+          }
+        ]
+      },
+      {
+        id: "calcium",
+        icon: "ðŸ¦´",
+        title: "5. Parathyroid, Calcium & Bone",
+        subtitle: "Free Ca2+, Chvostek/Trousseau, PTH/CaSR/Mg2+, Vit D, FGF-23, Lab Table & Bone Drugs",
+        analogy: "Think of PTH as the 'Calcium Rescuer' (raises Ca2+ in blood, dumps Phosphate in urine so they don't turn into stones together), Vitamin D as the 'Gut Importer' (brings BOTH Ca2+ and Phosphate in), FGF-23 as the 'Phosphate Dumper' (and shuts off Vit D), and Calcitonin as the minor 'Toner-Downer'.",
+        image: {
+          src: "img_calcium_pth_1797190556725.jpg",
+          caption: "Calcium & Phosphate Homeostasis Across Parathyroid, Thyroid, Kidney, Bone & Gut (Click to zoom)"
+        },
+        cards: [
+          {
+            title: "Plasma Ca2+, Albumin & Acid-Base Tetany",
+            badge: "Physiology",
+            summary: "Only FREE ionized Ca2+ (~45-50%) is active; 40-45% is bound to albumin.",
+            bullets: [
+              "<strong>Albumin Correction:</strong> Add 0.8 mg/dL to measured Ca2+ for every 1.0 g/dL albumin is below 4.0.",
+              "<strong>Acid-Base Effect:</strong> H+ competes with Ca2+ on albumin. Alkalosis (hyperventilation) -> â†“ H+ -> albumin binds MORE Ca2+ -> â†“ free ionized Ca2+ -> tetany! Acidosis protects against tetany.",
+              "<strong>Tetany Mechanism:</strong> Low extracellular Ca2+ lets Na+ enter voltage-gated Na+ channels more easily (threshold shifts closer to resting potential) -> hyperexcitable nerves! Signs: Chvostek (facial tap), Trousseau (BP cuff -> 'obstetric hand', 94% specific), prolonged QT -> Torsades."
+            ],
+            pearl: "Hypercalcemia shortens the QT interval; Hypocalcemia prolongs the QT interval."
+          },
+          {
+            title: "PTH, CaSR & The Magnesium Dual Effect",
+            badge: "Regulation",
+            summary: "CaSR (Gq/11) on chief cells senses Ca2+. Low Ca2+ -> â†‘ PTH. High Ca2+ -> â†“ PTH.",
+            bullets: [
+              "<strong>Magnesium Dual Effect:</strong> Hypermagnesemia activates CaSR -> suppresses PTH. SEVERE Hypomagnesemia disables the GÎ± subunit of CaSR -> mimics tonic activation -> PARADOXICALLY INHIBITS PTH -> refractory hypocalcemia until Mg2+ is repleted!",
+              "<strong>PTH Actions ('Calcium Triad'):</strong> (1) Bone: binds PTHR1 on OSTEOBLASTS (osteoclasts lack PTH receptors!) -> â†‘ RANKL, â†“ OPG -> activates osteoclasts. (2) Kidney: â†‘ DCT Ca2+ reabsorption, â†“ PCT PO4 reabsorption (phosphaturia), â†‘ 1Î±-hydroxylase. (3) Gut (via Calcitriol): â†‘ Ca2+ & PO4 absorption."
+            ],
+            pearl: "Continuous PTH = bone resorption. Intermittent/pulsatile low-dose PTH (Teriparatide) = osteoblast bone formation!"
+          },
+          {
+            title: "Vitamin D, FGF-23 & Calcitonin",
+            badge: "Hormones",
+            summary: "Skin (UV-B) -> Liver (25-hydroxylase -> Calcidiol, best storage test) -> Kidney PCT (1Î±-hydroxylase -> Calcitriol, active).",
+            bullets: [
+              "<strong>1Î±-Hydroxylase:</strong> Stimulated by PTH, â†“ Ca2+, â†“ PO4. Inhibited by FGF-23, â†‘ Ca2+, â†‘ PO4, Calcitriol.",
+              "<strong>FGF-23 (from Osteocytes):</strong> Binds renal FGFR1 + Klotho -> â†“ NPT2a/2c (phosphaturia) and â†“ 1Î±-hydroxylase (â†“ Calcitriol). Rises early in CKD!",
+              "<strong>Calcitonin (Thyroid C-cells):</strong> Directly inhibits osteoclasts; tumor marker for Medullary Thyroid Carcinoma; rapid acute bridge for severe hypercalcemia (48-96h tachyphylaxis)."
+            ],
+            pearl: "Sarcoidosis/lymphomas cause hypercalcemia via unregulated macrophage 1Î±-hydroxylase converting 25(OH)D -> Calcitriol."
+          },
+          {
+            title: "Hypercalcemia ('CHIMPS') vs Hypocalcemia",
+            badge: "Clinical",
+            summary: "1Â° HPTH (#1 outpatient, solitary adenoma 85%) vs Malignancy (#1 inpatient, PTHrP or osteolytic).",
+            bullets: [
+              "<strong>1Â° HPTH Symptoms:</strong> 'Stones (nephrolithiasis), Bones (subperiosteal resorption, osteitis fibrosa cystica / brown tumors), Abdominal Groans (constipation, pancreatitis, ulcers), Psychiatric Moans'.",
+              "<strong>FHH (Familial Hypocalciuric Hypercalcemia):</strong> Loss-of-function CaSR mutation -> mild â†‘ Ca2+, normal/mild â†‘ PTH, LOW urine Ca2+ (Ca/Cr clearance < 0.01). Benign, no surgery!",
+              "<strong>Pseudohypoparathyroidism Type 1a (Albright Hereditary Osteodystrophy):</strong> Maternal GNAS (GÎ±s) mutation -> end-organ PTH resistance (â†‘ PTH, â†“ Ca2+, â†‘ PO4) + short stature, round face, shortened 4th/5th metacarpals. Exogenous PTH fails to raise urine cAMP.",
+              "<strong>Acute Hypercalcemia Tx:</strong> (1) IV Normal Saline, (2) Calcitonin (fast bridge), (3) IV Zoledronic acid or Denosumab, (4) Steroids if calcitriol-mediated."
+            ],
+            pearl: "Paget Disease of Bone: Chaotic osteoclasts -> mosaic bone -> â†‘â†‘ Alk Phos, normal Ca2+/PO4/PTH, hat size â†‘, CN VIII deafness, high-output HF. Treat: Bisphosphonates."
+          },
+          {
+            title: "Bone & Osteoporosis Pharmacology",
+            badge: "Pharmacology",
+            summary: "Osteoporosis = DEXA T-score â‰¤ -2.5 (Type I postmenopausal = trabecular/vertebral/Colles; Type II senile = hip).",
+            bullets: [
+              "<strong>Bisphosphonates (Alendronate, Zoledronic acid):</strong> Inhibit farnesyl pyrophosphate synthase -> osteoclast apoptosis. Oral: empty stomach + upright â‰¥30m (pill esophagitis!). Rare: ONJ, atypical femur fractures (>5 yrs). Avoid if CrCl <30-35.",
+              "<strong>Denosumab:</strong> Anti-RANKL mAb (mimics OPG). Safe in CKD! Rapid rebound vertebral fractures if stopped.",
+              "<strong>Romosozumab:</strong> Anti-Sclerostin mAb (â†‘ formation + â†“ resorption). Boxed warning: MI/stroke.",
+              "<strong>Teriparatide (PTH 1-34):</strong> Anabolic (max 2 yrs). Contraindicated if osteosarcoma risk (Paget, open epiphyses, radiation).",
+              "<strong>Cinacalcet:</strong> CaSR positive allosteric modulator (calcimimetic) -> â†“ PTH in dialysis 2Â° HPTH / parathyroid cancer.",
+              "<strong>Raloxifene (SERM):</strong> Agonist in bone, Antagonist in breast & uterus (prevents breast cancer, NO endometrial cancer risk; â†‘ VTE)."
+            ],
+            pearl: "Refeeding syndrome causes severe hypophosphatemia (insulin shifts PO4, K+, Mg2+ into cells -> ATP depletion -> hemolysis, rhabdo, arrhythmias)."
+          }
+        ]
+      },
+      {
+        id: "female",
+        icon: "ðŸŒ¸",
+        title: "6. Female Repro, Pregnancy & Pathology",
+        subtitle: "MÃ¼llerian anomalies, Endometriosis, Two-Cell model, Pregnancy, Teratogens, GYN & Breast",
+        analogy: "Think of the Menstrual Cycle as a 2-act play: Act 1 (Follicular/Proliferative) is starred by Estrogen building up the uterine bed while one dominant follicle races to Day 14. Sustained high Estrogen flips the switch to positive feedback -> LH Surge -> Ovulation! Act 2 (Luteal/Secretory, always 14 days) is starred by Progesterone from the Corpus Luteum turning the bed into a cozy nursery.",
+        image: {
+          src: "img_ovarian_cycle_1797190463044.jpg",
+          caption: "Two-Cell, Two-Gonadotropin Model & 28-Day Menstrual Cycle (Click to zoom)"
+        },
+        cards: [
+          {
+            title: "MÃ¼llerian/Wolffian Anomalies & Endometriosis",
+            badge: "Embryology & GYN",
+            summary: "MÃ¼llerian ducts (no AMH) -> tubes, uterus, cervix, upper 1/3 vagina. Urogenital sinus -> lower 2/3 vagina.",
+            bullets: [
+              "<strong>MRKH Syndrome:</strong> MÃ¼llerian agenesis -> 46,XX primary amenorrhea, absent uterus/short vagina, NORMAL breasts & pubic hair (ovaries intact!).",
+              "<strong>Septate Uterus:</strong> Failed septum resorption -> recurrent miscarriage. <strong>Unicornuate/OHVIRA:</strong> Ipsilateral renal agenesis (mesonephric duct makes ureteric bud!).",
+              "<strong>Endometriosis:</strong> Glands + stroma outside uterus (Pouch of Douglas, 'chocolate cysts'/endometriomas, 'powder-burn' spots, hemosiderin macrophages). Triad: dysmenorrhea, dyspareunia, infertility. Exam: uterosacral nodularity, fixed retroverted uterus. 1st-line Tx: NSAIDs + continuous OCPs/progestins."
+            ],
+            pearl: "Endometriomas modestly â†‘ risk of Clear Cell and Endometrioid ovarian carcinoma (ARID1A/PIK3CA)."
+          },
+          {
+            title: "Two-Cell Model, Menstrual Cycle & Menopause",
+            badge: "Physiology",
+            summary: "Theca Interna (LH) makes Androgens -> Granulosa (FSH + Aromatase) converts to Estradiol.",
+            bullets: [
+              "<strong>Ovulation:</strong> Sustained E2 (>150-200 for â‰¥36h) switches to positive feedback -> LH surge -> ovulation 10-12h later.",
+              "<strong>Oocytes:</strong> Arrest in Prophase I until LH surge -> arrest in Metaphase II until fertilization (2nd polar body).",
+              "<strong>Cervical Mucus:</strong> Estrogen = watery/fern pattern; Progesterone = thick/scant.",
+              "<strong>Menopause:</strong> 12 mo amenorrhea (~51 yrs); â†‘â†‘ FSH > LH; Estrone (E1) from adipose aromatase; osteoporosis (â†‘ RANKL, â†“ OPG)."
+            ],
+            pearl: "Vaginal Lactobacillus ferments estrogen-induced glycogen into lactic acid (pH 3.8â€“4.5)."
+          },
+          {
+            title: "Pregnancy Physiology, Fetoplacental Unit & Lactation",
+            badge: "Obstetrics",
+            summary: "Luteal-placental shift at wks 8â€“12. Fetoplacental unit: Fetal adrenal (DHEA-S) -> Fetal liver (16Î±-OH) -> Placenta (Estriol E3).",
+            bullets: [
+              "<strong>Maternal Adaptations:</strong> â†‘ CO (30-50%), â†“ SVR, â†‘ Plasma volume (40-50%) > RBCs (dilutional anemia), hypercoagulable, â†‘ minute ventilation (compensated respiratory alkalosis), â†‘ GFR (normal Cr = 0.4â€“0.6; 1.1 = renal impairment!), right hydronephrosis.",
+              "<strong>Fetal Shunts:</strong> Umbilical vein (80% O2) -> Ductus venosus (bypasses liver) -> Foramen ovale (RA->LA) -> Ductus arteriosus (PA->Aorta). Closed after birth by â†‘ O2 & â†“ PGE2 (indomethacin).",
+              "<strong>Lactation:</strong> Estrogen/progesterone block prolactin during pregnancy; delivery uninhibits prolactin (retained placenta delays milk!). Suckling -> Prolactin (synthesis) + Oxytocin (let-down)."
+            ],
+            pearl: "hPL (human placental lactogen) causes maternal insulin resistance & lipolysis -> Gestational Diabetes (screen 24â€“28 wks: 50g GCT -> 100g OGTT)."
+          },
+          {
+            title: "Obstetric Complications & Teratogens",
+            badge: "High-Yield OB",
+            summary: "Know Third-Trimester Bleeding, Preeclampsia, Ectopic, Mole & Teratogens cold.",
+            bullets: [
+              "<strong>Previa vs Abruption:</strong> Previa = PAINLESS bright red bleeding (NO digital exam!). Abruption = PAINFUL dark bleeding, board-like uterus, fetal distress, DIC (HTN/cocaine/trauma).",
+              "<strong>Preeclampsia:</strong> â‰¥20 wks BP â‰¥140/90 + proteinuria OR end-organ damage (HELLP = Hemolysis, â†‘ LFTs, â†“ Platelets). Defective spiral artery remodeling. Tx: Delivery; MgSO4 for seizures (antidote = Ca gluconate); Labetalol/Hydralazine/Nifedipine.",
+              "<strong>Ectopic:</strong> Ampulla (#1), PID (#1 risk). Î²-hCG fails to double q48h + empty uterus. Tx: Methotrexate or surgery.",
+              "<strong>Hydatidiform Mole:</strong> 'Snowstorm' US, Î²-hCG >100k, theca lutein cysts, hyperthyroidism. Complete = 46,XX paternal, NO fetal parts, p57(-). Partial = 69,XXY, fetal parts, p57(+).",
+              "<strong>Key Teratogens:</strong> Weeks 3â€“8 = organogenesis! ACEi (renal dysplasia/Potter), Valproate/Carbamazepine (NTDs), Lithium (Ebstein anomaly), Isotretinoin (craniofacial/thymic/cardiac), Warfarin (nasal hypoplasia/stippled epiphyses), Thalidomide (phocomelia), Tetracyclines (teeth/bone), DES (vaginal clear cell CA)."
+            ],
+            pearl: "Preterm labor (<34 wks): Nifedipine or Indomethacin (<32 wks only â€” closes PDA!) for 48h to give Betamethasone (lungs) & MgSO4 (<32 wks neuroprotection)."
+          },
+          {
+            title: "Female Repro Pharmacology",
+            badge: "Pharmacology",
+            summary: "Estrogens, SERMs, Aromatase Inhibitors, Progestins, Contraception & Uterotonics.",
+            bullets: [
+              "<strong>Oral vs Transdermal Estrogen:</strong> Oral â†‘ clotting factors (VTE), â†‘ TBG, â†‘ gallstones. Transdermal bypasses liver (no VTE/TGâ†‘).",
+              "<strong>SERMs:</strong> Tamoxifen (breast -, uterus +, bone + -> endometrial cancer risk!); Raloxifene (breast -, uterus -, bone +); Clomiphene (hypothalamus - -> â†‘ FSH/LH for PCOS ovulation).",
+              "<strong>Aromatase Inhibitors (Anastrozole, Letrozole):</strong> Postmenopausal ER+ breast cancer (1st-line) & Letrozole 1st-line for PCOS ovulation. AE: arthralgias, osteoporosis.",
+              "<strong>Contraception:</strong> Rifampin/AEDs (CYP3A4 inducers) cause pill failure! CHCs lower lamotrigine! Avoid CHCs <21d postpartum or in migraine w/ aura, age â‰¥35 smoker, VTE. Emergency: Copper IUD (#1) > Ulipristal (120h) > Levonorgestrel (72h).",
+              "<strong>PPH Uterotonics:</strong> 1st = Oxytocin; 2nd = Methylergonovine (avoid in HTN!), Carboprost (avoid in asthma!), Misoprostol (safe in both)."
+            ],
+            pearl: "Continuous GnRH agonist (Leuprolide) causes a 1â€“2 wk flare then suppresses FSH/LH; GnRH antagonists (Elagolix/Ganirelix) suppress immediately with no flare."
+          },
+          {
+            title: "GYN & Breast Pathology",
+            badge: "Pathology",
+            summary: "HPV E6 (destroys p53) & E7 (inhibits Rb) drive cervical, vulvar & vaginal SCC.",
+            bullets: [
+              "<strong>Vulva/Vagina:</strong> Lichen sclerosus ('cigarette paper' skin); Paget disease (PAS/mucicarmine+); Sarcoma botryoides ('bunch of grapes' <5y, desmin+).",
+              "<strong>Uterus:</strong> Endometritis (chronic = plasma cells; IUD = Actinomyces). Endometrial CA Type I (estrogen/hyperplasia, PTEN) vs Type II (atrophic, TP53, psammoma). Leiomyoma (benign, shrinks postmenopause) vs Leiomyosarcoma (de novo, >10 mitoses/HPF).",
+              "<strong>PCOS:</strong> LH:FSH > 2:1, â†‘ androgens, â†“ SHBG, insulin resistance, anovulation. Tx: OCPs, spironolactone, metformin, letrozole.",
+              "<strong>Ovarian Tumors:</strong> Serous (most common malignant, psammoma, BRCA1); Mucinous (pseudomyxoma peritonei); Teratoma (3 germ layers; Struma ovarii = thyroid); Dysgerminoma ('fried egg', PLAP+); Yolk Sac (â†‘ AFP, Schiller-Duval); Granulosa Cell (Call-Exner bodies, â†‘ E2/inhibin); Fibroma (Meigs syndrome); Krukenberg (signet-ring gastric mets).",
+              "<strong>Breast:</strong> Fibroadenoma (20-35y, mobile) vs Phyllodes (40-50y, leaf-like, hypercellular stroma). DCIS (comedo necrosis) vs LCIS (lacks E-cadherin). IDC (scirrhous) vs ILC ('single-file', lacks E-cadherin). Inflammatory (peau d'orange). HER2+ -> Trastuzumab (cardiotoxic!)."
+            ],
+            pearl: "Intraductal papilloma is the #1 cause of bloody nipple discharge in women <50 yrs."
+          }
+        ]
+      },
+      {
+        id: "male",
+        icon: "ðŸ§¬",
+        title: "7. Male Repro, DSDs & Pharmacology",
+        subtitle: "SRY/AMH/T/DHT, DSDs, Spermatogenesis, Torsion vs Epididymitis, Testicular/Prostate CA, BPH/ED",
+        analogy: "Default embryology is Female. To build a Male, you need 4 dominos: (1) SRY makes Testes, (2) Sertoli cells make AMH (erases female tubes), (3) Leydig cells make Testosterone (builds male internal SEED tubes), and (4) 5Î±-reductase turns T into super-potent DHT (builds external penis/scrotum & prostate).",
+        image: {
+          src: "img_male_repro_1797190461388.jpg",
+          caption: "Male Sexual Differentiation & Seminiferous Tubule Spermatogenesis (Click to zoom)"
+        },
+        cards: [
+          {
+            title: "Disorders of Sexual Differentiation (DSDs)",
+            badge: "Embryology",
+            summary: "Trace which of the 4 dominos broke!",
+            bullets: [
+              "<strong>CAIS (46,XY):</strong> Mutated Androgen Receptor. Testes present (make AMH -> NO uterus/tubes; T -> no Wolffian; normal female external). Puberty: breasts (T->E2), NO pubic hair, primary amenorrhea, â†‘â†‘ T, â†‘ LH.",
+              "<strong>5Î±-Reductase Def (46,XY):</strong> Normal T (normal Wolffian SEED), LOW DHT (female/ambiguous external genitalia & small prostate at birth) -> dramatic virilization at puberty! â†‘ T:DHT ratio.",
+              "<strong>Swyer Syndrome (46,XY):</strong> Mutated SRY -> streak gonads (no AMH/T/DHT) -> female internal & external, gonadoblastoma risk.",
+              "<strong>Klinefelter (47,XXY):</strong> Small firm testes, â†‘â†‘ FSH (â†“ inhibin B), â†‘ LH, â†“ T, â†‘ E2, eunuchoid, gynecomastia, azoospermia."
+            ],
+            pearl: "First physical sign of male puberty = Testicular enlargement â‰¥ 4 mL (mean age ~11.4 yrs)."
+          },
+          {
+            title: "Testis Histology, Spermatic Cord & Lymphatics",
+            badge: "Anatomy",
+            summary: "Sertoli cells (FSH, Blood-Testis Barrier, ABP, Inhibin B, AMH) vs Leydig cells (LH, Testosterone, Reinke crystals).",
+            bullets: [
+              "<strong>Spermatogenesis (~64â€“74 days):</strong> Type A dark/pale -> Type B -> 1Â° Spermatocyte (Prophase I, 2N4C) -> 2Â° Spermatocyte (1N2C) -> Spermatid (1N1C) -> Spermiogenesis (acrosome, flagellum, residual body).",
+              "<strong>Spermatic Cord ('Rule of 3s'):</strong> 3 arteries (testicular, cremasteric, deferential), 3 nerves (genital branch of genitofemoral [cremaster], T10-L1 autonomics; ilioinguinal is OUTSIDE cord!), 3 other (pampiniform plexus, vas deferens, lymphatics).",
+              "<strong>Lymphatics:</strong> Testis -> Para-aortic (lumbar) nodes (L1â€“L2). Scrotum/penile skin -> Superficial inguinal. Prostate/seminal vesicles -> Internal iliac."
+            ],
+            pearl: "Pampiniform plexus cools arterial blood 2â€“3Â°C. Left testicular vein drains at 90Â° into left renal vein -> 85â€“90% of varicoceles are LEFT-sided (sudden right varicocele = rule out RCC!)."
+          },
+          {
+            title: "Erection & Ejaculation ('Point, Shoot, Squeeze')",
+            badge: "Physiology",
+            summary: "Point (Parasympathetic S2-S4) -> Shoot (Sympathetic T10-L2) -> Squeeze (Somatic Pudendal S2-S4).",
+            bullets: [
+              "<strong>Erection ('Point'):</strong> Pelvic splanchnics -> NO -> â†‘ cGMP -> PKG -> â†“ Ca2+ -> smooth muscle relaxation & veno-occlusion.",
+              "<strong>Emission ('Shoot'):</strong> Hypogastric Î±1 contracts vas/seminal vesicles/prostate AND closes internal urethral sphincter (prevents retrograde ejaculation).",
+              "<strong>Ejaculation ('Squeeze'):</strong> Pudendal nerve contracts bulbospongiosus & ischiocavernosus."
+            ],
+            pearl: "Cavernous nerves run posterolateral to the prostateâ€”at risk during radical prostatectomy."
+          },
+          {
+            title: "Penile, Scrotal & Testicular Pathology",
+            badge: "Pathology",
+            summary: "Know surgical emergencies vs benign masses vs germ cell tumors.",
+            bullets: [
+              "<strong>Hypospadias (ventral, chordee, don't circumcise!) vs Epispadias (dorsal, bladder exstrophy).</strong>",
+              "<strong>Paraphimosis (trapped foreskin -> ischemia) & Low-flow Priapism (>4h, SCD/trazodone -> aspiration + intracavernosal phenylephrine).</strong>",
+              "<strong>Torsion vs Epididymitis:</strong> Torsion = bell-clapper deformity, sudden severe pain, high-riding, ABSENT cremasteric reflex, NEGATIVE Prehn sign (<6h salvage!). Epididymitis = gradual, POSITIVE Prehn sign (<35y = Chlamydia/Gonorrhea; >35y = E. coli).",
+              "<strong>Hydrocele (tunica vaginalis fluid, transilluminates) vs Varicocele ('bag of worms', no transillumination, â†‘ w/ Valsalva).</strong>",
+              "<strong>Testicular Cancer:</strong> NEVER transscrotal biopsy -> radical inguinal orchiectomy! Seminoma (40s, 'fried-egg', PLAP+, normal AFP, radiosensitive) vs NSGCT (Yolk sac = kids, â†‘ AFP, Schiller-Duval; Choriocarcinoma = â†‘â†‘ Î²-hCG, early lung mets, hyperthyroidism)."
+            ],
+            pearl: "Testicular lymphoma (DLBCL) is the #1 testicular tumor in men > 60 years."
+          },
+          {
+            title: "BPH, Prostate Cancer & Male Pharmacology",
+            badge: "Prostate & Pharm",
+            summary: "BPH = Transition zone (early LUTS, â†‘ PVR, postrenal AKI, p63+ basal layer intact). Cancer = Peripheral zone (late, hard nodule, ABSENT basal layer, Batson plexus -> osteoblastic lumbar mets).",
+            bullets: [
+              "<strong>Î±1-Blockers (Tamsulosin = uroselective Î±1A):</strong> Fast dynamic relief (days). AEs: orthostatic hypotension (doxazosin), retrograde ejaculation, Floppy Iris Syndrome (IFIS).",
+              "<strong>5Î±-Reductase Inhibitors (Finasteride, Dutasteride):</strong> Block T -> DHT; shrink prostate over 3â€“6 mo; lower PSA by ~50% (double it!). Category X teratogen!",
+              "<strong>Prostate Cancer Tx:</strong> Leuprolide (MUST give Flutamide/Bicalutamide 1st to block flare!) or Degarelix/Relugolix (no flare) + 2nd-gen AR blocker (Enzalutamide).",
+              "<strong>ED Drugs:</strong> PDE5i (Sildenafil, Tadalafil = 36h, cyanopsia via PDE6). CRITICAL CONTRAINDICATION: Nitrates / Riociguat -> fatal hypotension! 2nd-line: Alprostadil (PGE1 -> â†‘ cAMP, works without nerves)."
+            ],
+            pearl: "Monopolar TURP with hypotonic glycine irrigant can cause TUR syndrome (dilutional hyponatremia, visual changes, seizures)."
+          }
+        ]
+      },
+      {
+        id: "stis_torch",
+        icon: "ðŸ¦ ",
+        title: "8. STIs, TORCH Viruses & Biostats",
+        subtitle: "Vaginitis vs Vaginosis, Ulcer/Discharge STIs, TORCH infections, HIV/HBV/HPV & 2Ã—2 Biostats",
+        analogy: "Think of Vaginitis vs Vaginosis by pH and inflammation: Candida = normal pH (<4.5), cottage cheese, itchy (yeast!). BV = high pH (>4.5), fishy clue cells, NO inflammation (vaginosis). Trichomonas = high pH (>4.5), frothy yellow-green, strawberry cervix, jerky bugs!",
+        image: null,
+        cards: [
+          {
+            title: "Vaginitis, Vaginosis & Ulcerative STIs",
+            badge: "STIs",
+            summary: "Always co-treat Gonorrhea + Chlamydia (~50% co-infected)!",
+            bullets: [
+              "<strong>Chlamydia (Dâ€“K):</strong> Obligate intracellular (EB infectious -> RB replicates). Scant mucoid NGU, silent cervicitis -> PID (Fitz-Hugh-Curtis 'violin-string' adhesions), reactive arthritis, neonatal conjunctivitis (d5-12) & staccato cough pneumonia (oral erythromycin!). Tx: Doxycycline/Azithromycin. <strong>LGV (L1-L3):</strong> Painless ulcer -> painful inguinal buboes ('groove sign').",
+              "<strong>Gonorrhea:</strong> Gram(-) diplococci in PMNs; Thayer-Martin (VCNT); pili antigenic variation, IgA1 protease. Purulent urethritis (2-5d), DGI (arthritis/tenosynovitis/pustules), neonatal conjunctivitis (d2-5, erythromycin ointment). Tx: IM Ceftriaxone.",
+              "<strong>Syphilis (T. pallidum):</strong> 1Â° = PAINLESS indurated chancre; 2Â° = palms/soles rash, condylomata lata; 3Â° = gummas, aortitis, tabes dorsalis, Argyll Robertson pupil. Screen RPR/VDRL -> confirm FTA-ABS. Tx: Benzathine Penicillin G (Jarisch-Herxheimer!).",
+              "<strong>Chancroid (H. ducreyi):</strong> 'You do cry with ducreyi' -> PAINFUL soft ulcer, 'school of fish', Factor X. <strong>Donovanosis:</strong> Painless beefy-red ulcer, Donovan bodies ('safety-pin').",
+              "<strong>BV (Gardnerella):</strong> Amsel (3/4): thin gray discharge, pH >4.5, +Whiff, Clue cells. Tx: Metronidazole (no partner tx). <strong>Trichomonas:</strong> Motile flagellates, strawberry cervix -> Metronidazole (+partner!). <strong>Candida:</strong> pH â‰¤4.5, KOH pseudohyphae -> Azoles."
+            ],
+            pearl: "Scabies (5% Permethrin): nocturnal itch, interdigital burrows. Pubic lice (1% Permethrin): maculae ceruleae, nits."
+          },
+          {
+            title: "TORCH & Congenital Infections",
+            badge: "Perinatal",
+            summary: "Transmission â†‘ with gestational age, but Severity is worst in 1st trimester!",
+            bullets: [
+              "<strong>Toxoplasmosis:</strong> Cat feces / raw meat. Triad: Chorioretinitis + Hydrocephalus + DIFFUSE calcifications. Tx: Spiramycin (<18w) or Pyrimethamine + Sulfadiazine + Folinic acid.",
+              "<strong>Rubella:</strong> Triad: Sensorineural deafness + Cataracts + PDA ('machine-like' murmur) + blueberry muffin rash. MMR contraindicated in pregnancy.",
+              "<strong>CMV (#1 congenital):</strong> Leading non-genetic cause of childhood deafness! PERIVENTRICULAR calcifications, 'owl's eye' inclusions. Tx: Valganciclovir.",
+              "<strong>HSV-2:</strong> Peripartum (SEM, CNS, Disseminated). C-section if active lesions/prodrome. Tx: IV Acyclovir.",
+              "<strong>Syphilis:</strong> Early = snuffles, palms/soles rash, Wimberger sign; Late = Hutchinson teeth, keratitis, CN VIII deafness, saber shins.",
+              "<strong>Parvovirus B19:</strong> Destroys RBC precursors -> severe fetal anemia -> non-immune hydrops fetalis. <strong>Zika:</strong> Severe microcephaly + SUBCORTICAL calcifications + arthrogryposis.",
+              "<strong>Peripartum Bacteria:</strong> Listeria (cold deli meats/soft cheese -> granulomatosis infantiseptica -> Ampicillin + Gentamicin); GBS (screen 36-37w -> intrapartum Penicillin G)."
+            ],
+            pearl: "HBV+ mother -> give newborn HBIG + HBV vaccine within 12 hrs! HIV+ mother -> ART, C-section at 38w if VL >1,000, infant PCR (NOT ELISA <18 mo!), avoid breastfeeding."
+          },
+          {
+            title: "Reproductive Viruses (HIV, HCV, Pox, Mumps, Pregnancy)",
+            badge: "Virology",
+            summary: "Know unique replication exceptions and pregnancy mortality risks.",
+            bullets: [
+              "<strong>HIV:</strong> gp120 (CD4 + CCR5/CXCR4), gp41 fusion, RT/INT/PRO. Standard ART = 2 NRTIs + INSTI ('-tegravir'). U=U.",
+              "<strong>Poxviruses (Molluscum, Mpox):</strong> Replicate in CYTOPLASM! Molluscum = umbilicated papules (Henderson-Paterson bodies). Mpox = synchronous rash + lymphadenopathy (tecovirimat).",
+              "<strong>Mumps:</strong> Parotitis + Orchitis (pressure necrosis -> sterility) + Pancreatitis.",
+              "<strong>High Maternal Mortality in Pregnancy:</strong> Influenza, SARS-CoV-2, Hepatitis E (fulminant liver failure ~20-25% mortality in 3rd trimester!), Lassa fever."
+            ],
+            pearl: "HCV cured with DAAs ('-previr', '-asvir', '-buvir'); screen every pregnancy!"
+          },
+          {
+            title: "Biostatistics & Diagnostic Testing",
+            badge: "Biostats",
+            summary: "Sensitivity = TP/(TP+FN) (SN-N-OUT). Specificity = TN/(TN+FP) (SP-P-IN).",
+            bullets: [
+              "<strong>Prevalence Effect:</strong> Sens & Spec NEVER change with prevalence! As prevalence â†‘ -> PPV â†‘ and NPV â†“.",
+              "<strong>Cutoff Shifts:</strong> Lowering PSA cutoff (4.0 -> 2.5) -> â†‘ Sensitivity & â†‘ NPV, â†“ Specificity & â†“ PPV. BPH lowers PSA specificity (â†‘ False Positives).",
+              "<strong>RR vs OR:</strong> Cohort/RCT -> Relative Risk (RR). Case-Control -> Odds Ratio (OR = ad/bc); OR â‰ˆ RR when disease is rare (<10%).",
+              "<strong>Biases:</strong> Recall (case-control), Detection/Surveillance, Lead-time (early detection â‰  longer life), Length-time (screening catches slow tumors), Ecological fallacy."
+            ],
+            pearl: "Use our Interactive Biostats 2Ã—2 Lab tab to test these formulas live!"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // FLASHCARDS DATA (32 High-Yield Cards)
+    // =========================================================================
+    const FLASHCARDS = [
+      { mod: "Pituitary", q: "Which hypothalamic hormone uses Gi (decreases cAMP) to tonically inhibit Prolactin?", a: "Dopamine (via D2 receptors).", analogy: "Cutting the pituitary stalk ('stalk effect') removes dopamine, causing Prolactin to RISE while all other pituitary hormones DROP." },
+      { mod: "Pituitary", q: "What is the #1 cause of death in Acromegaly, and how do you confirm the diagnosis?", a: "Cardiovascular disease (concentric LVH / cardiomyopathy). Screen with IGF-1; confirm with Oral Glucose Tolerance Test (glucose fails to suppress GH).", analogy: "Random GH is useless because GH is secreted in pulses!" },
+      { mod: "Pituitary", q: "In the Water Deprivation + DDAVP test, how do you tell Central DI apart from Nephrogenic DI?", a: "Central DI: Urine osmolality jumps >50% after DDAVP. Nephrogenic DI: Urine stays dilute (<300 mOsm/kg, <10% rise).", analogy: "Central DI just needs the hormone (DDAVP); Nephrogenic DI has deaf kidneys." },
+      { mod: "Pituitary", q: "What is the maximum safe rate of correcting chronic hyponatremia, and why?", a: "â‰¤ 8 mEq/L per 24 hours, to prevent Osmotic Demyelination Syndrome (ODS).", analogy: "'From low to high, your pons will die; from high to low, your brain will blow!'" },
+      { mod: "Thyroid", q: "What are the 4 drugs (in exact order) for Thyroid Storm?", a: "1) Propranolol, 2) PTU, 3) Potassium Iodide (â‰¥1 hr AFTER PTU), 4) Hydrocortisone. (NO Aspirin!).", analogy: "Block the heart (Propranolol), block the factory (PTU), lock the warehouse door (Iodide), support adrenals (Steroids)." },
+      { mod: "Thyroid", q: "Why do we switch from PTU to Methimazole in the 2nd trimester of pregnancy?", a: "1st trimester = PTU (avoids Methimazole's aplasia cutis/choanal atresia). 2nd/3rd trimester = Methimazole (avoids PTU's fulminant hepatotoxicity).", analogy: "PTU protects the fetus early; Methimazole protects the mom's liver later." },
+      { mod: "Thyroid", q: "A patient has â†‘ Total T4, Normal Free T4, and Normal TSH. Why?", a: "Increased TBG (e.g., pregnancy, oral estrogens/OCPs). They are clinically euthyroid!", analogy: "More school buses (TBG) carrying T4, but the number of kids walking on the sidewalk (Free T4) is unchanged." },
+      { mod: "Thyroid", q: "Which thyroid cancer CANNOT be diagnosed by FNA alone and spreads hematogenously?", a: "Follicular Thyroid Carcinoma (must see capsular or vascular invasion on surgical excision).", analogy: "Papillary = lymph nodes & 'Orphan Annie' nuclei; Follicular = blood vessels (bone/lung)." },
+      { mod: "Adrenal", q: "Contrast 21-hydroxylase vs 11Î²-hydroxylase vs 17Î±-hydroxylase deficiency.", a: "21-OH: Salt-wasting (â†“ BP, â†‘ K+) + XX virilization. 11Î²-OH: HTN + â†“ K+ (â†‘ DOC) + XX virilization. 17Î±-OH: HTN + â†“ K+ (â†‘ DOC) + sexual infantilism.", analogy: "11Î² and 17Î± both pile up DOC (hypertension + hypokalemia), but 17Î± kills sex hormones too!" },
+      { mod: "Adrenal", q: "Why must you ALWAYS give an Î±-blocker BEFORE a Î²-blocker in Pheochromocytoma?", a: "Giving a Î²-blocker first blocks Î²2 vasodilation, leaving Î±1 vasoconstriction unopposed -> hypertensive crisis!", analogy: "Give Phenoxybenzamine for 10â€“14 days first, then Propranolol." },
+      { mod: "Adrenal", q: "How do you distinguish Primary (Addison) from Secondary Adrenal Insufficiency?", a: "Primary has hyperpigmentation (â†‘ ACTH/MSH) and hyperkalemia (â†“ aldosterone). Secondary has neither (aldosterone is preserved by RAAS).", analogy: "Only Primary knocks out the outer Zona Glomerulosa." },
+      { mod: "Adrenal", q: "What are the tumors in MEN 1, MEN 2A, and MEN 2B?", a: "MEN 1: Pituitary, Parathyroid, Pancreas. MEN 2A: MTC, Pheo, Parathyroid. MEN 2B: MTC, Pheo, Mucocutaneous neuromas + Marfanoid.", analogy: "All MEN syndromes are Autosomal Dominant; MEN 2A & 2B share RET mutations." },
+      { mod: "Pancreas", q: "Why is C-peptide useful in evaluating hypoglycemia?", a: "Co-secreted 1:1 with endogenous insulin, absent in injected insulin. â†‘ Insulin + â†‘ C-peptide = Insulinoma/Sulfonylurea; â†‘ Insulin + â†“ C-peptide = Exogenous insulin.", analogy: "C-peptide is the factory receipt that store-bought insulin lacks." },
+      { mod: "Pancreas", q: "What is the CRITICAL potassium rule before starting insulin in DKA?", a: "If serum K+ < 3.3 mEq/L, HOLD insulin and replete K+ first!", analogy: "Insulin activates Na+/K+-ATPase and shoves K+ into cells, which can trigger fatal arrhythmias." },
+      { mod: "Pancreas", q: "Which diabetes drugs have a boxed warning for Medullary Thyroid Carcinoma (MTC) / MEN 2?", a: "GLP-1 receptor agonists (Semaglutide, Liraglutide) and Tirzepatide.", analogy: "They also cause weight loss, delayed gastric emptying, and â†“ ASCVD events." },
+      { mod: "Pancreas", q: "How do SGLT2 inhibitors protect the kidneys and heart?", a: "Block PCT glucose/Na+ reabsorption -> â†‘ distal Na+ delivery restores tubuloglomerular feedback -> afferent arteriole vasoconstricts -> â†“ intraglomerular pressure.", analogy: "Watch for yeast infections, Fournier gangrene, and Euglycemic DKA!" },
+      { mod: "Calcium", q: "Why does severe hypomagnesemia cause refractory hypocalcemia?", a: "Intracellular Mg2+ is needed for CaSR's GÎ± subunit; severe â†“ Mg2+ mimics tonic CaSR activation and paradoxically INHIBITS PTH release.", analogy: "Replete Magnesium first, or Calcium won't budge!" },
+      { mod: "Calcium", q: "What is the difference between Chvostek and Trousseau signs?", a: "Chvostek = facial twitching when tapping CN VII. Trousseau = carpopedal spasm ('obstetric hand') after 3 min BP cuff inflation (94% specific).", analogy: "Both indicate hypocalcemic neuromuscular excitability (narrowed threshold safety margin)." },
+      { mod: "Calcium", q: "How do you distinguish FHH from Primary Hyperparathyroidism?", a: "FHH has LOW urinary calcium (Ca/Cr clearance ratio < 0.01) due to loss-of-function CaSR mutation.", analogy: "FHH is benignâ€”do NOT send them for parathyroidectomy!" },
+      { mod: "Calcium", q: "Why can't you give oral Bisphosphonates to someone who can't sit upright for 30 minutes?", a: "They cause severe pill-induced chemical esophagitis/ulcers.", analogy: "Also watch for ONJ and atypical femoral fractures after >5 years." },
+      { mod: "Female", q: "What is the difference between MRKH syndrome and Complete Androgen Insensitivity (CAIS)?", a: "Both have 46,?? primary amenorrhea, blind vagina, and breasts. MRKH (46,XX) has ovaries & NORMAL pubic hair. CAIS (46,XY) has testes & NO/sparse pubic hair.", analogy: "Testes in CAIS make AMH (no uterus) and T->E2 (breasts), but AR is broken (no pubic hair)." },
+      { mod: "Female", q: "How do the 3 organs cooperate in the Fetoplacental Unit to make Estriol (E3)?", a: "Fetal Adrenal (DHEA-S) -> Fetal Liver (16Î±-OH-DHEA-S) -> Placenta (sulfatase + aromatase -> Estriol).", analogy: "Low maternal estriol signals fetal distress, anencephaly, or placental sulfatase deficiency." },
+      { mod: "Female", q: "Why is Indomethacin contraindicated as a tocolytic at â‰¥ 32 weeks gestation?", a: "It inhibits fetal prostaglandins, causing premature closure of the Ductus Arteriosus (pulmonary HTN) and oligohydramnios.", analogy: "Use Nifedipine or Indomethacin (<32w) for just 48h to buy time for Betamethasone!" },
+      { mod: "Female", q: "Contrast Invasive Ductal Carcinoma (IDC) vs Invasive Lobular Carcinoma (ILC) histology.", a: "IDC = desmoplastic ('scirrhous') stroma, cords/glands. ILC = loss of E-cadherin -> 'single-file' ('Indian-file') linear cells, often bilateral.", analogy: "Loss of E-cadherin glue makes lobular cancer cells march in single file." },
+      { mod: "Male", q: "Contrast Testicular Torsion vs Epididymitis.", a: "Torsion: sudden pain, high-riding, ABSENT cremasteric reflex, NEGATIVE Prehn sign (<6h emergency!). Epididymitis: gradual, POSITIVE Prehn sign (<35y STI; >35y E. coli).", analogy: "Prehn sign: elevating scrotum relieves Epididymitis, NOT Torsion." },
+      { mod: "Male", q: "What tumor markers distinguish Seminoma from Yolk Sac Tumor and Choriocarcinoma?", a: "Seminoma: AFP ALWAYS normal (PLAP+). Yolk Sac: â†‘â†‘ AFP (Schiller-Duval). Choriocarcinoma: â†‘â†‘ Î²-hCG (hyperthyroidism!).", analogy: "Any â†‘ AFP rules out pure seminoma!" },
+      { mod: "Male", q: "Why do 5Î±-reductase inhibitors (Finasteride) shrink the prostate while Tamsulosin does not?", a: "Finasteride blocks T -> DHT (static mass reduction over 3-6 mo, halves PSA). Tamsulosin relaxes Î±1A smooth muscle (fast dynamic relief in days).", analogy: "Combine both for large prostates with severe LUTS!" },
+      { mod: "Male", q: "Why are Nitrates strictly contraindicated with PDE5 inhibitors (Sildenafil/Tadalafil)?", a: "Nitrates â†‘ NO -> â†‘ cGMP, and PDE5i blocks cGMP breakdown -> synergistic cGMP accumulation -> life-threatening refractory hypotension.", analogy: "Wait â‰¥24h after Sildenafil, â‰¥48h after Tadalafil." },
+      { mod: "STIs/Bio", q: "How do you differentiate Candida, BV, and Trichomonas on wet mount & pH?", a: "Candida: pH â‰¤4.5, KOH pseudohyphae, cottage cheese. BV: pH >4.5, +Whiff, Clue cells, no inflammation. Trichomonas: pH >4.5, motile flagellates, strawberry cervix.", analogy: "Only Candida has a normal acidic pH (â‰¤4.5)!" },
+      { mod: "STIs/Bio", q: "Compare intracranial calcification patterns in CMV, Toxoplasmosis, and Zika.", a: "CMV = Periventricular. Toxoplasmosis = Diffuse/scattered. Zika = Subcortical (gray-white junction).", analogy: "CMV hugs the ventricles; Toxo scatters everywhere; Zika sits just under the cortex." },
+      { mod: "STIs/Bio", q: "Why is HIV ELISA/antibody testing useless in a 6-month-old infant?", a: "Transplacental maternal anti-HIV IgG causes false-positives up to 18 months! Must use HIV RNA/DNA PCR (NAAT).", analogy: "Same reason treponemal syphilis tests (FTA-ABS) aren't used in newbornsâ€”use quantitative RPR (â‰¥4x mom)!" },
+      { mod: "STIs/Bio", q: "If disease prevalence drops (e.g., screening general population), what happens to Sensitivity, Specificity, PPV, and NPV?", a: "Sensitivity & Specificity stay UNCHANGED. PPV DECREASES and NPV INCREASES.", analogy: "Sens/Spec belong to the test; PPV/NPV depend on who you test!" }
+    ];
+
+    // =========================================================================
+    // QUIZ DATA (16 USMLE Vignettes)
+    // =========================================================================
+    const QUIZ = [
+      {
+        q: "A 32-year-old woman has galactorrhea and amenorrhea. MRI shows a 2.5 cm craniopharyngioma compressing the pituitary stalk. Serum prolactin is 95 ng/mL, while TSH, LH, and GH are low. What explains her elevated prolactin?",
+        opts: ["Ectopic prolactin production by the tumor", "Loss of tonic hypothalamic dopamine inhibition ('stalk effect')", "TRH hypersecretion stimulating lactotrophs", "Estrogen-induced lactotroph hyperplasia"],
+        ans: 1,
+        exp: "Prolactin is under tonic inhibition by hypothalamic dopamine. Stalk compression blocks dopamine delivery, raising PRL (typically <150 ng/mL) while lowering all other anterior pituitary hormones."
+      },
+      {
+        q: "A 45-year-old woman with Graves disease presents with fever (40.5Â°C), HR 155 bpm, agitation, and vomiting. After starting IV propranolol and propylthiouracil (PTU), the team plans to give Lugol's iodine. Why must they wait â‰¥1 hour after PTU?",
+        opts: ["PTU chelates iodine in the stomach", "Giving iodine first provides substrate for new thyroid hormone synthesis", "Iodine causes immediate agranulocytosis if given with propranolol", "PTU needs 1 hour to upregulate NIS transporters"],
+        ans: 1,
+        exp: "Always block organification with PTU/methimazole FIRST before giving iodide, otherwise the hyperactive gland uses the iodide load to synthesize even more T4/T3."
+      },
+      {
+        q: "A newborn 46,XX infant has ambiguous genitalia (clitoromegaly, fused labia). BP is 95/60 mmHg (elevated for age), serum K+ is 2.8 mEq/L, and renin is suppressed. Which enzyme is deficient?",
+        opts: ["21-hydroxylase", "11Î²-hydroxylase", "17Î±-hydroxylase", "StAR protein"],
+        ans: 1,
+        exp: "Both 21-OH and 11Î²-OH virilize 46,XX infants, but 11Î²-hydroxylase deficiency accumulates 11-deoxycorticosterone (DOC), causing hypertension, hypokalemia, and low renin."
+      },
+      {
+        q: "A 38-year-old man has episodic pounding headaches, sweating, palpitations, and BP 210/115 mmHg. 24-hr urine metanephrines are markedly elevated. Which medication must be started FIRST?",
+        opts: ["Propranolol", "Phenoxybenzamine", "Lisinopril", "Hydrochlorothiazide"],
+        ans: 1,
+        exp: "In pheochromocytoma, always start an Î±-blocker (phenoxybenzamine or prazosin) 10â€“14 days BEFORE a Î²-blocker to prevent unopposed Î±1-mediated vasoconstriction and hypertensive crisis."
+      },
+      {
+        q: "A 19-year-old man with T1DM arrives in DKA (pH 7.12, glucose 540 mg/dL, anion gap 24). His initial serum K+ is 2.9 mEq/L. What is the most appropriate immediate next step regarding insulin?",
+        opts: ["Start IV regular insulin bolus immediately", "Hold insulin and replete potassium first while giving IV 0.9% NaCl", "Give subcutaneous glargine only", "Administer sodium bicarbonate before insulin"],
+        ans: 1,
+        exp: "If serum K+ < 3.3 mEq/L in DKA, HOLD insulin and replete K+ first! Insulin drives K+ intracellularly via Na+/K+-ATPase and can precipitate fatal hypokalemic arrhythmias."
+      },
+      {
+        q: "A 62-year-old man with T2DM and HFrEF (EF 30%) needs a second-line agent added to metformin. Which drug reduces heart failure hospitalizations and slows CKD progression by restoring tubuloglomerular feedback?",
+        opts: ["Pioglitazone", "Glyburide", "Empagliflozin", "Saxagliptin"],
+        ans: 2,
+        exp: "SGLT2 inhibitors (empagliflozin, dapagliflozin) reduce HF hospitalizations and CKD progression. Pioglitazone and saxagliptin increase HF risk!"
+      },
+      {
+        q: "A 55-year-old woman with chronic alcoholism has persistent hypocalcemia (Ca2+ 6.8 mg/dL) that fails to improve after multiple doses of IV calcium gluconate. PTH is inappropriately low-normal. What is the most likely underlying cause?",
+        opts: ["Vitamin D toxicity", "Severe hypomagnesemia", "Primary hyperparathyroidism", "Familial hypocalciuric hypercalcemia"],
+        ans: 1,
+        exp: "Severe hypomagnesemia impairs the GÎ± subunit of the CaSR, mimicking tonic CaSR activation and paradoxically inhibiting PTH secretion. Calcium won't normalize until Mg2+ is repleted."
+      },
+      {
+        q: "A 68-year-old man reports his hat no longer fits and he has progressive bilateral hearing loss. Labs show normal Ca2+, normal PO4, normal PTH, and Alk Phos 680 U/L. First-line treatment?",
+        opts: ["Teriparatide", "Bisphosphonates (e.g., zoledronic acid/alendronate)", "Cinacalcet", "Parathyroidectomy"],
+        ans: 1,
+        exp: "Paget disease of bone presents with â†‘â†‘ Alk Phos, normal Ca2+/PO4/PTH, increasing hat size, and CN VIII compression. Treat with bisphosphonates (1st-line). Teriparatide is contraindicated in Paget (osteosarcoma risk)."
+      },
+      {
+        q: "A 17-year-old phenotypic female presents with primary amenorrhea. She has normal breast development, absent pubic/axillary hair, a short blind-ending vagina, and bilateral inguinal masses. Karyotype is 46,XY. What is the diagnosis?",
+        opts: ["MRKH syndrome", "Complete Androgen Insensitivity Syndrome (CAIS)", "5Î±-reductase deficiency", "Swyer syndrome"],
+        ans: 1,
+        exp: "CAIS (46,XY, mutated AR): testes make AMH (no uterus/tubes) and testosterone (aromatized to estradiol -> breasts), but broken AR means no Wolffian ducts and no pubic/axillary hair."
+      },
+      {
+        q: "A pregnant woman at 33 weeks gestation presents with sudden, PAINLESS, bright red vaginal bleeding. Her uterus is soft and non-tender, and fetal heart rate is 140 bpm. What is strictly CONTRAINDICATED?",
+        opts: ["Transabdominal ultrasound", "Transvaginal ultrasound", "Digital cervical examination", "IV access and type & screen"],
+        ans: 2,
+        exp: "Sudden painless bright red bleeding >20 weeks = Placenta Previa. NEVER perform a digital cervical exam, as it can precipitate catastrophic hemorrhage."
+      },
+      {
+        q: "A 29-year-old woman has a 4-cm mobile, rubbery breast lump ('breast mouse') that enlarged slightly during pregnancy. Biopsy shows bland fibrous stroma compressing slit-like ducts without atypia. Diagnosis?",
+        opts: ["Phyllodes tumor", "Fibroadenoma", "Invasive lobular carcinoma", "Fat necrosis"],
+        ans: 1,
+        exp: "Fibroadenoma is the most common benign breast neoplasm in young women (20â€“35y), estrogen-sensitive, rubbery/mobile. Phyllodes occurs in older women (40-50y) with hypercellular stroma."
+      },
+      {
+        q: "A 15-year-old boy develops sudden severe right scrotal pain after soccer. Exam shows a high-riding, horizontally oriented right testis and absent right cremasteric reflex. Scrotal elevation does not relieve the pain. Next best step?",
+        opts: ["Oral doxycycline + ceftriaxone", "Immediate surgical detorsion & bilateral orchiopexy", "Observation and ice packs", "Fine-needle aspiration"],
+        ans: 1,
+        exp: "Testicular torsion ('bell-clapper deformity') is a surgical emergency with a 6-hour salvage window. Absent cremasteric reflex + negative Prehn sign = immediate surgical exploration."
+      },
+      {
+        q: "A 23-year-old man has a painless testicular mass. Orchiectomy reveals sheets of uniform clear cells with central nuclei ('fried-egg') and lymphocytic septa. Serum Î²-hCG is mildly elevated, and AFP is normal. Diagnosis?",
+        opts: ["Yolk sac tumor", "Seminoma", "Choriocarcinoma", "Embryonal carcinoma"],
+        ans: 1,
+        exp: "Seminoma: 'fried-egg' cells, PLAP+, AFP ALWAYS normal (~10-15% have mild â†‘ Î²-hCG from syncytiotrophoblast giant cells). Elevated AFP rules out pure seminoma!"
+      },
+      {
+        q: "A 25-year-old woman has thin, gray-white vaginal discharge with a fishy odor after intercourse. Vaginal pH is 5.2, and saline wet mount shows epithelial cells studded with coccobacilli. Treatment?",
+        opts: ["Topical clotrimazole", "Oral or intravaginal metronidazole", "IM ceftriaxone", "Single-dose oral fluconazole"],
+        ans: 1,
+        exp: "Bacterial vaginosis (Gardnerella): pH >4.5, +Whiff test, clue cells, thin gray discharge. Treat with Metronidazole or Clindamycin (partner treatment NOT needed)."
+      },
+      {
+        q: "A newborn has microcephaly, sensorineural hearing loss, hepatosplenomegaly, and periventricular intracranial calcifications on head ultrasound. Urine PCR is positive. What is the causative organism?",
+        opts: ["Toxoplasma gondii", "Cytomegalovirus (CMV)", "Zika virus", "Rubella virus"],
+        ans: 1,
+        exp: "CMV is the #1 congenital viral infection and leading non-genetic cause of childhood sensorineural hearing loss, classically showing PERIVENTRICULAR calcifications and 'owl's eye' inclusions."
+      },
+      {
+        q: "A new screening test for a rare disease (prevalence 1%) has 95% sensitivity and 95% specificity. If the test is applied to a high-risk clinic where prevalence is 30%, what happens to the test's metrics?",
+        opts: ["Sensitivity increases and Specificity decreases", "PPV increases and NPV decreases", "PPV decreases and NPV increases", "Sensitivity, Specificity, PPV, and NPV all increase"],
+        ans: 1,
+        exp: "Sensitivity and Specificity are intrinsic to the test and do NOT change with prevalence. When prevalence increases (1% -> 30%), PPV increases and NPV decreases."
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDERING
+    // =========================================================================
+    let currentModId = MODULES[0].id;
+    let currentLab = "feedback";
+    let mastered = JSON.parse(localStorage.getItem("endo_repro_mastered") || "[]");
+    let fcIndex = 0;
+    let fcList = [...FLASHCARDS];
+    let quizAnswers = {};
+
+    function saveMastered() {
+      localStorage.setItem("endo_repro_mastered", JSON.stringify(mastered));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const pct = Math.round((mastered.length / MODULES.length) * 100);
+      document.getElementById("progress-bar").style.width = pct + "%";
+      document.getElementById("progress-text").textContent = `${mastered.length}/${MODULES.length}`;
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-title").textContent = title;
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById("module-nav");
+      nav.innerHTML = MODULES.map(m => {
+        const active = m.id === currentModId;
+        const isDone = mastered.includes(m.id);
+        return `
+          <button onclick="selectModule('${m.id}')" class="w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'hover:bg-[var(--accent)] text-[var(--foreground)]'}">
+            <span class="truncate">${m.icon} ${m.title}</span>
+            ${isDone ? '<span title="Mastered" class="shrink-0">âœ…</span>' : ''}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectModule(id) {
+      currentModId = id;
+      renderSidebar();
+      renderModule();
+      if (window.innerWidth < 1024) {
+        document.getElementById("sidebar").classList.add("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMastered(id) {
+      if (mastered.includes(id)) {
+        mastered = mastered.filter(x => x !== id);
+      } else {
+        mastered.push(id);
+      }
+      saveMastered();
+      renderSidebar();
+      renderModule();
+    }
+
+    function renderModule(searchQuery = "") {
+      const main = document.getElementById("learn-content");
+      const q = searchQuery.trim().toLowerCase();
+
+      if (q) {
+        // Global search across all modules
+        const matches = [];
+        MODULES.forEach(m => {
+          m.cards.forEach(c => {
+            const text = (c.title + " " + c.summary + " " + c.bullets.join(" ") + " " + c.pearl).toLowerCase();
+            if (text.includes(q)) matches.push({ mod: m, card: c });
+          });
+        });
+        main.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+            <div class="text-sm font-bold">Search results for "${searchQuery}" (${matches.length} found)</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${matches.map(({ mod, card }) => renderCardHTML(card, mod.title)).join("") || `<div class="col-span-2 text-center py-10 text-sm text-[var(--muted-foreground)]">No matching topics found. Try "Cushing", "PCOS", "Syphilis", or "PTH".</div>`}
+          </div>
+        `;
+        return;
+      }
+
+      const m = MODULES.find(x => x.id === currentModId);
+      const isDone = mastered.includes(m.id);
+
+      main.innerHTML = `
+        <!-- Module Hero -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Module Overview</div>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">${m.icon} ${m.title}</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">${m.subtitle}</p>
+            </div>
+            <button onclick="toggleMastered('${m.id}')" class="px-3.5 py-2 rounded-lg text-xs font-semibold border transition ${isDone ? 'bg-[var(--success)] text-white border-transparent' : 'border-[var(--border)] hover:bg-[var(--accent)]'}">
+              ${isDone ? 'âœ… Mastered!' : 'â—‹ Mark as Mastered'}
+            </button>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm leading-relaxed">
+            <span class="font-bold text-[var(--primary)]">ðŸ’¡ Simple Mental Model:</span> ${m.analogy}
+          </div>
+        </div>
+
+        ${m.image ? `
+        <!-- Custom Medical Illustration -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">ðŸ–¼ï¸ Visual Diagram (Click to Enlarge)</span>
+            <button onclick="openLightbox('${m.image.src}', '${m.title}')" class="text-xs text-[var(--link)] hover:underline">ðŸ” Zoom Fullscreen</button>
+          </div>
+          <div class="cursor-pointer overflow-hidden rounded-lg border border-[var(--border)] bg-white" onclick="openLightbox('${m.image.src}', '${m.title}')">
+            <img src="${m.image.src}" alt="${m.image.caption}" class="w-full max-h-[460px] object-contain mx-auto hover:scale-[1.01] transition-transform" />
+          </div>
+          <p class="text-xs text-center text-[var(--muted-foreground)]">${m.image.caption}</p>
+        </div>` : ''}
+
+        <!-- Concept Cards Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          ${m.cards.map(c => renderCardHTML(c)).join("")}
+        </div>
+      `;
+    }
+
+    function renderCardHTML(c, modLabel = "") {
+      return `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold">${c.title}</h3>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">${modLabel || c.badge}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-[var(--foreground)]">${c.summary}</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed">
+              ${c.bullets.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border-l-4 border-[var(--warning)] text-xs leading-relaxed">
+            <strong class="text-[var(--foreground)]">âš¡ High-Yield Pearl:</strong> <span class="text-[var(--muted-foreground)]">${c.pearl}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE LABS
+    // =========================================================================
+    function renderLab(labId) {
+      currentLab = labId;
+      document.querySelectorAll(".lab-tab").forEach(btn => {
+        const active = btn.dataset.lab === labId;
+        btn.className = active
+          ? "lab-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "lab-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]";
+      });
+      const box = document.getElementById("lab-container");
+
+      if (labId === "feedback") {
+        const states = {
+          "1_hypo": { name: "Primary Hypothyroidism / Addison", hypo: "â†‘â†‘ TRH / CRH", pit: "â†‘â†‘ TSH / ACTH", target: "â†“â†“ T4 / Cortisol", why: "Target gland failed -> no negative feedback -> Hypothalamus & Pituitary scream louder!" },
+          "1_hyper": { name: "Primary Hyper (Graves / Conn / Adenoma)", hypo: "â†“â†“ TRH / CRH", pit: "â†“â†“ TSH / ACTH", target: "â†‘â†‘ T4 / Cortisol", why: "Target gland is autonomous -> strong negative feedback shuts down Hypothalamus & Pituitary." },
+          "2_hypo": { name: "Secondary Hypofunction (Sheehan / Apoplexy)", hypo: "â†‘â†‘ TRH / CRH", pit: "â†“â†“ TSH / ACTH", target: "â†“â†“ T4 / Cortisol", why: "Pituitary failed -> Target gland starves -> Hypothalamus screams louder." },
+          "2_hyper": { name: "Secondary Hyperfunction (Cushing Disease / TSH-oma)", hypo: "â†“â†“ CRH / TRH", pit: "â†‘â†‘ ACTH / TSH", target: "â†‘â†‘ Cortisol / T4", why: "Pituitary tumor pumps out hormone -> Target gland overproduces -> Hypothalamus shuts down." },
+          "3_hypo": { name: "Tertiary Hypofunction (Kallmann / Hypothalamic)", hypo: "â†“â†“ GnRH", pit: "â†“â†“ LH / FSH", target: "â†“â†“ Testosterone / E2", why: "Hypothalamus failed -> everything downstream is low." },
+          "res_pit": { name: "Pituitary Receptor Resistance (Laron Syndrome)", hypo: "â†‘â†‘ GHRH", pit: "â†‘â†‘ GH", target: "â†“â†“ IGF-1", why: "Liver GH receptors are broken -> no IGF-1 -> no negative feedback -> â†‘â†‘ GH!" }
+        };
+        box.innerHTML = `
+          <h3 class="text-base font-bold mb-1">Endocrine Feedback Loop Simulator</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mb-4">Click any disorder type to see how Hypothalamus, Pituitary, and Target Gland levels respond.</p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            ${Object.entries(states).map(([k, v]) => `<button onclick="updateFeedback('${k}')" class="fb-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--accent)]" data-fb="${k}">${v.name}</button>`).join("")}
+          </div>
+          <div id="fb-display" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-center"></div>
+          <div id="fb-why" class="mt-4 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm"></div>
+        `;
+        window._fbStates = states;
+        updateFeedback("1_hypo");
+      } else if (labId === "calcium") {
+        const disorders = [
+          { name: "1Â° Hyperparathyroidism", pth: "â†‘", vitd: "â†‘", ca: "â†‘", po4: "â†“", alp: "â†‘", mech: "Autonomous PTH (adenoma/hyperplasia) -> â†‘ bone resorption, â†‘ renal Ca2+ reabsorption & 1Î±-hydroxylase, â†‘ PO4 wasting." },
+          { name: "Humoral Malignancy (PTHrP)", pth: "â†“", vitd: "â†“ / nl", ca: "â†‘", po4: "â†“", alp: "nl / â†‘", mech: "Tumor secretes PTHrP (binds PTHR1 -> â†‘ Ca2+, â†“ PO4) -> suppresses endogenous PTH." },
+          { name: "2Â° Hyperparathyroidism (CKD)", pth: "â†‘", vitd: "â†“", ca: "â†“", po4: "â†‘", alp: "â†‘", mech: "Failing kidneys can't excrete PO4 (â†‘ PO4) or make Calcitriol (â†“ 1,25-D3) -> â†“ Ca2+ -> stimulates PTH." },
+          { name: "2Â° Hyperparathyroidism (Vit D Def)", pth: "â†‘", vitd: "â†“", ca: "â†“", po4: "â†“", alp: "â†‘", mech: "Poor gut Ca2+ & PO4 absorption -> â†“ Ca2+ stimulates PTH -> PTH wastes even more PO4 in urine." },
+          { name: "1Â° Hypoparathyroidism", pth: "â†“", vitd: "â†“", ca: "â†“", po4: "â†‘", alp: "nl", mech: "Post-thyroidectomy / DiGeorge / APS-1 -> no PTH -> â†“ Ca2+, â†‘ PO4." },
+          { name: "Pseudohypoparathyroidism 1a", pth: "â†‘", vitd: "â†“", ca: "â†“", po4: "â†‘", alp: "nl", mech: "Inactivating GNAS (GÎ±s) mutation -> kidneys/bones ignore PTH -> labs look like hypoPTH except PTH is HIGH!" }
+        ];
+        box.innerHTML = `
+          <h3 class="text-base font-bold mb-1">Calcium &amp; Bone Disorder Lab Matrix</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mb-4">Click any disorder to highlight its exact lab signature and mechanism.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 px-3">Disorder</th><th class="py-2 px-3">PTH</th><th class="py-2 px-3">1,25-(OH)â‚‚Dâ‚ƒ</th><th class="py-2 px-3">CaÂ²âº</th><th class="py-2 px-3">POâ‚„Â³â»</th><th class="py-2 px-3">Alk Phos</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${disorders.map((d, i) => `
+                  <tr onclick="selectCaRow(${i})" class="ca-row cursor-pointer border-b border-[var(--border)] hover:bg-[var(--accent)] transition" data-idx="${i}">
+                    <td class="py-2.5 px-3 font-semibold">${d.name}</td>
+                    <td class="py-2.5 px-3 font-mono font-bold">${d.pth}</td>
+                    <td class="py-2.5 px-3 font-mono font-bold">${d.vitd}</td>
+                    <td class="py-2.5 px-3 font-mono font-bold">${d.ca}</td>
+                    <td class="py-2.5 px-3 font-mono font-bold">${d.po4}</td>
+                    <td class="py-2.5 px-3 font-mono">${d.alp}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div id="ca-mech" class="mt-4 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm"></div>
+        `;
+        window._caDisorders = disorders;
+        selectCaRow(0);
+      } else if (labId === "cycle") {
+        box.innerHTML = `
+          <h3 class="text-base font-bold mb-1">Menstrual Cycle Day 1â€“28 Explorer</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mb-4">Drag the slider to watch ovarian follicles, hormones, and the endometrium change across a 28-day cycle.</p>
+          <div class="flex items-center gap-4 mb-5">
+            <span class="text-xs font-bold whitespace-nowrap">Day: <span id="cycle-day-val" class="text-[var(--primary)] font-mono text-base">14</span></span>
+            <input id="cycle-slider" type="range" min="1" max="28" value="14" oninput="updateCycle(this.value)" class="w-full accent-[var(--primary)]" />
+          </div>
+          <div id="cycle-readout" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        `;
+        updateCycle(14);
+      } else if (labId === "biostats") {
+        box.innerHTML = `
+          <h3 class="text-base font-bold mb-1">Biostatistics 2Ã—2 &amp; Prevalence Calculator</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mb-4">Adjust counts to see Sensitivity, Specificity, PPV, NPV, Odds Ratio, and Relative Risk update live.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <label class="text-xs">True Pos (a)<input id="b-tp" type="number" value="90" min="0" oninput="calcBio()" class="mt-1 w-full px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono" /></label>
+            <label class="text-xs">False Pos (b)<input id="b-fp" type="number" value="20" min="0" oninput="calcBio()" class="mt-1 w-full px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono" /></label>
+            <label class="text-xs">False Neg (c)<input id="b-fn" type="number" value="10" min="0" oninput="calcBio()" class="mt-1 w-full px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono" /></label>
+            <label class="text-xs">True Neg (d)<input id="b-tn" type="number" value="180" min="0" oninput="calcBio()" class="mt-1 w-full px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono" /></label>
+          </div>
+          <div id="bio-results" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        `;
+        calcBio();
+      }
+    }
+
+    function updateFeedback(key) {
+      const s = window._fbStates[key];
+      document.querySelectorAll(".fb-btn").forEach(b => {
+        b.classList.toggle("bg-[var(--primary)]", b.dataset.fb === key);
+        b.classList.toggle("text-[var(--primary-foreground)]", b.dataset.fb === key);
+      });
+      document.getElementById("fb-display").innerHTML = `
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">1. Hypothalamus (CEO)</div>
+          <div class="text-lg font-bold text-[var(--primary)] mt-1">${s.hypo}</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">2. Anterior Pituitary (Manager)</div>
+          <div class="text-lg font-bold text-[var(--warning)] mt-1">${s.pit}</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">3. Target Gland (Factory)</div>
+          <div class="text-lg font-bold text-[var(--success)] mt-1">${s.target}</div>
+        </div>
+      `;
+      document.getElementById("fb-why").innerHTML = `<strong>Why:</strong> ${s.why}`;
+    }
+
+    function selectCaRow(idx) {
+      document.querySelectorAll(".ca-row").forEach((r, i) => {
+        r.classList.toggle("bg-[var(--accent)]", i === idx);
+      });
+      const d = window._caDisorders[idx];
+      document.getElementById("ca-mech").innerHTML = `<strong>${d.name}:</strong> ${d.mech}`;
+    }
+
+    function updateCycle(day) {
+      day = Number(day);
+      document.getElementById("cycle-day-val").textContent = day;
+      let ovarPhase = "", endoPhase = "", hormones = "", event = "";
+      if (day <= 5) {
+        ovarPhase = "Early Follicular"; endoPhase = "Menstrual (Shedding)";
+        hormones = "Low E2, Low Progesterone, â†‘ FSH (recruits follicles)";
+        event = "Corpus luteum died -> PGF2Î± constricts spiral arteries -> stratum functionale sheds.";
+      } else if (day <= 13) {
+        ovarPhase = "Mid-to-Late Follicular"; endoPhase = "Proliferative";
+        hormones = "Rising Estradiol (E2) & Inhibin B -> suppresses FSH (LH > FSH)";
+        event = "Dominant follicle matures; E2 thickens endometrium & makes watery 'fern' mucus.";
+      } else if (day === 14) {
+        ovarPhase = "OVULATION!"; endoPhase = "Transition";
+        hormones = "Massive LH Surge (+ smaller FSH surge) triggered by sustained E2 (>150-200 pg/mL)";
+        event = "Primary oocyte finishes Meiosis I -> Secondary oocyte ovulated 10â€“12h after LH peak.";
+      } else if (day <= 24) {
+        ovarPhase = "Early/Mid Luteal"; endoPhase = "Secretory";
+        hormones = "â†‘â†‘ Progesterone (peaks ~day 21-22), moderate E2, â†‘ Inhibin A";
+        event = "Corpus luteum makes progesterone -> corkscrew glycogen glands, â†‘ basal body temp (+0.5Â°F).";
+      } else {
+        ovarPhase = "Late Luteal (Luteolysis)"; endoPhase = "Ischemic / Pre-menstrual";
+        hormones = "Sharp drop in Progesterone & E2 (if no hCG)";
+        event = "Corpus luteum degenerates into corpus albicans -> prepares for next menses.";
+      }
+      document.getElementById("cycle-readout").innerHTML = `
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Ovarian &amp; Endometrial Phase</div>
+          <div class="text-base font-bold text-[var(--primary)]">${ovarPhase} / ${endoPhase}</div>
+          <p class="text-xs text-[var(--muted-foreground)]">${event}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Hormone Profile</div>
+          <div class="text-sm font-semibold">${hormones}</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Remember: Luteal phase is ALWAYS fixed at 14 days!</p>
+        </div>
+      `;
+    }
+
+    function calcBio() {
+      const a = +document.getElementById("b-tp").value || 0;
+      const b = +document.getElementById("b-fp").value || 0;
+      const c = +document.getElementById("b-fn").value || 0;
+      const d = +document.getElementById("b-tn").value || 0;
+      const pct = (num, den) => den ? ((num / den) * 100).toFixed(1) + "%" : "â€”";
+      const or = (b * c) ? ((a * d) / (b * c)).toFixed(2) : "â€”";
+      const rr = (c / (c + d)) ? ((a / (a + b)) / (c / (c + d))).toFixed(2) : "â€”";
+      const items = [
+        ["Sensitivity (SN-N-OUT)", pct(a, a + c)],
+        ["Specificity (SP-P-IN)", pct(d, b + d)],
+        ["PPV", pct(a, a + b)],
+        ["NPV", pct(d, c + d)],
+        ["Prevalence", pct(a + c, a + b + c + d)],
+        ["Odds Ratio / Rel Risk", `OR: ${or} | RR: ${rr}`]
+      ];
+      document.getElementById("bio-results").innerHTML = items.map(([k, v]) => `
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-[11px] text-[var(--muted-foreground)]">${k}</div>
+          <div class="text-base font-bold font-mono mt-0.5">${v}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // FLASHCARDS & QUIZ
+    // =========================================================================
+    function initFlashcards() {
+      const mods = [...new Set(FLASHCARDS.map(f => f.mod))];
+      const sel = document.getElementById("fc-filter");
+      mods.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m; opt.textContent = m;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => {
+        fcList = sel.value === "all" ? [...FLASHCARDS] : FLASHCARDS.filter(f => f.mod === sel.value);
+        fcIndex = 0;
+        renderFlashcard();
+      });
+      document.getElementById("fc-prev").onclick = () => { fcIndex = (fcIndex - 1 + fcList.length) % fcList.length; renderFlashcard(); };
+      document.getElementById("fc-next").onclick = () => { fcIndex = (fcIndex + 1) % fcList.length; renderFlashcard(); };
+      document.getElementById("fc-shuffle").onclick = () => { fcList.sort(() => Math.random() - 0.5); fcIndex = 0; renderFlashcard(); };
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      document.getElementById("flashcard").classList.remove("flipped");
+      const card = fcList[fcIndex];
+      document.getElementById("fc-counter").textContent = `${fcIndex + 1} / ${fcList.length}`;
+      document.getElementById("fc-tag").textContent = card.mod;
+      document.getElementById("fc-front").textContent = card.q;
+      document.getElementById("fc-back").textContent = card.a;
+      document.getElementById("fc-analogy").textContent = "ðŸ’¡ " + card.analogy;
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById("quiz-container");
+      document.getElementById("quiz-total").textContent = QUIZ.length;
+      const score = Object.entries(quizAnswers).filter(([i, choice]) => QUIZ[i].ans === choice).length;
+      document.getElementById("quiz-score").textContent = score;
+
+      box.innerHTML = QUIZ.map((item, idx) => {
+        const picked = quizAnswers[idx];
+        const answered = picked !== undefined;
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <div class="text-xs font-bold text-[var(--primary)]">Question ${idx + 1}</div>
+            <p class="text-sm font-medium leading-relaxed">${item.q}</p>
+            <div class="space-y-2">
+              ${item.opts.map((opt, oi) => {
+                let cls = "border-[var(--border)] hover:bg-[var(--accent)]";
+                if (answered) {
+                  if (oi === item.ans) cls = "border-[var(--success)] bg-[var(--success)]/15 font-semibold";
+                  else if (oi === picked) cls = "border-[var(--error)] bg-[var(--error)]/15";
+                }
+                return `<button onclick="answerQuiz(${idx}, ${oi})" ${answered ? 'disabled' : ''} class="w-full text-left px-3.5 py-2.5 rounded-lg text-xs sm:text-sm border transition ${cls}">${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+              }).join("")}
+            </div>
+            ${answered ? `<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed"><strong>Explanation:</strong> ${item.exp}</div>` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function answerQuiz(qi, oi) {
+      quizAnswers[qi] = oi;
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // INIT & NAVIGATION
+    // =========================================================================
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach(b => {
+          const active = b.dataset.mode === mode;
+          b.className = active
+            ? "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]";
+        });
+        ["learn", "labs", "flashcards", "quiz"].forEach(v => {
+          document.getElementById("view-" + v).classList.toggle("hidden", v !== mode);
+        });
+        if (mode === "labs") renderLab(currentLab);
+        if (mode === "quiz") renderQuiz();
+      });
+    });
+
+    document.querySelectorAll(".lab-tab").forEach(btn => {
+      btn.addEventListener("click", () => renderLab(btn.dataset.lab));
+    });
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("hidden");
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      renderModule(e.target.value);
+    });
+
+    document.getElementById("quiz-reset").addEventListener("click", () => {
+      quizAnswers = {};
+      renderQuiz();
+    });
+
+    updateProgress();
+    renderSidebar();
+    renderModule();
+    initFlashcards();
+  </script>
+</body>
+</html>
+
+
